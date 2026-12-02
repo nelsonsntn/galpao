@@ -408,6 +408,9 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
+    "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
+    "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
   {id:"2026-12-01", titulo:"O Galpão abre, com a ala do Desenho", itens:[
     "Primeira versão do Galpão: a Porta (sete primeiras folhas), o botão Emperrei e a escada do Traço inteira, com 15 cartas e 5 peças de prova.",
     "As rodadas e o desenho de memória funcionam por sinal sonoro: dá para desenhar sem olhar a tela.",
@@ -750,6 +753,7 @@ function telaAjustes(){
   const ck = (chave, txt) => `<label class="marca"><input type="checkbox" ${a[chave] ? "checked" : ""} onchange="S.ajustes.${chave}=this.checked;save()"> ${txt}</label>`;
   return `<h1 class="tit">Ajustes</h1>
    <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub" style="margin:2px 0 0">${fNotiResumo()}</p></div>
+    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></div>
    <div class="cartao" style="cursor:pointer" onclick="comoUsar()"><div class="etq">Como usar</div><b>O Galpão em poucas linhas ›</b></div>
    <div class="cartao" style="cursor:pointer" onclick="percurso()"><div class="etq">Seu percurso</div><b>${S.total} ${S.total === 1 ? "folha" : "folhas"} · Porta ${portaFeitas()} de 7 ›</b></div>
    <div class="cartao" style="cursor:pointer" onclick="instalar()"><div class="etq">Instalar</div><b>Pôr o Galpão na tela inicial ›</b><p class="discreto peq" style="margin:2px 0 0">Funciona sem internet. No iPhone, instalar protege as folhas e as fotos.</p></div>
