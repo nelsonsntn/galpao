@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6e6e2">
+<meta name="color-scheme" content="light dark">
+<title>Galpão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Galpão">
+<style>
+:root{
+  --papel:#e6e6e2; --cartao:#f7f7f4; --grafite:#26282b; --suave:#5d6168; --linha:#cfcfc9;
+  --acento:#4b5563; --acento-texto:#ffffff; --hach:#c9cac4;
+  --e-porta:#6b6f76; --e-tr:#4b5563; --ok:#4f6b55;
+  --raio:14px;
+  --f-bg:var(--papel); --f-paper:var(--cartao); --f-ink:var(--grafite); --f-muted:var(--suave); --f-line:var(--linha);
+  --f-acento:var(--acento); --f-acento-texto:var(--acento-texto); --f-sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  color-scheme: light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#17181a; --cartao:#212326; --grafite:#ecebe6; --suave:#a3a7ad; --linha:#34373b;
+    --acento:#9aa7b8; --acento-texto:#17181a; --hach:#2c2f33; --e-porta:#a9adb3; --e-tr:#9aa7b8; --ok:#8fb397;
+    --f-sombra:none;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#17181a; --cartao:#212326; --grafite:#ecebe6; --suave:#a3a7ad; --linha:#34373b;
+  --acento:#9aa7b8; --acento-texto:#17181a; --hach:#2c2f33; --e-porta:#a9adb3; --e-tr:#9aa7b8; --ok:#8fb397;
+  --f-sombra:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--grafite);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+body.grande{font-size:20px}
+.pagina{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+h1.tit{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin:4px 0 10px}
+h2.sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;margin:22px 0 8px}
+.discreto{color:var(--suave)} .peq{font-size:.86em}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin:0 0 12px}
+.etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-bottom:4px}
+.bt{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 18px;margin:4px 6px 4px 0;background:var(--acento);color:var(--acento-texto);cursor:pointer;-webkit-text-fill-color:currentColor}
+.bt.sec{background:transparent;color:var(--grafite);border:1px solid var(--linha)}
+.bt.grande{width:100%;padding:15px;font-size:1.08em;margin:6px 0}
+.lnk{font:inherit;background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--linha);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:.92em;background:var(--cartao);color:var(--grafite);font-family:inherit}
+.chip.on{background:var(--grafite);color:var(--papel);border-color:var(--grafite)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+label.marca{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;cursor:pointer}
+label.marca input{width:22px;height:22px;flex:none;margin-top:2px}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--grafite);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+.hach{background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--hach) 6px 7px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--hach) 6px 7px)!important}
+.cont{font-variant-numeric:tabular-nums}
+
+/* Bancada */
+.hoje-grade{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
+.durs{display:flex;gap:6px;margin:8px 0}
+.mat{margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.durs .chip{flex:1;text-align:center;padding:8px 4px}
+.lembrete{border-left:3px solid var(--acento);border-radius:0 var(--raio) var(--raio) 0}
+.contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
+.emperrei{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--suave);border-radius:999px;padding:7px 14px;background:none;color:var(--grafite);font:inherit;cursor:pointer}
+
+/* Galpão (mapa) */
+.alas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 12px;scrollbar-width:thin}
+.ala{flex:none;border:1px solid var(--linha);border-radius:12px;padding:8px 12px;background:var(--cartao);font-size:.92em;min-width:110px}
+.ala b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600}
+.ala.fechada{background:transparent;color:var(--suave);border-style:dashed}
+.ala.fechada small{font-size:12px}
+.escada{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:12px;margin:0 0 12px}
+.escada h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.escada h3 small{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:13px;color:var(--suave)}
+.grade{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.grade .cab{font-size:11px;color:var(--suave);font-weight:600;text-align:center;align-self:end;line-height:1.15}
+.grade .cc{display:none}
+.grade .deg{font-size:13px;font-weight:600;align-self:center;line-height:1.15}
+.grade .deg small{display:block;font-weight:400;color:var(--suave);font-size:11px}
+.cel{font:inherit;font-size:11.5px;line-height:1.2;min-height:58px;border-radius:9px;border:1px solid var(--linha);background:var(--papel);color:var(--grafite);padding:5px 4px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;-webkit-text-fill-color:currentColor;overflow:hidden}
+.cel.feita{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.cel.prova{border-width:2px;border-style:dotted}
+.cel.prova.feita{border-style:solid}
+.cel.fechada{color:var(--suave);border-style:dashed}
+.preparo{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px dashed var(--linha);border-radius:var(--raio);margin:0 0 8px;color:var(--suave)}
+.preparo b{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--grafite);opacity:.7}
+
+/* Gaveta */
+.gav{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:8px 0 16px}
+.folha{aspect-ratio:3/4;border-radius:10px;border:1px solid var(--linha);background:var(--cartao);overflow:hidden;cursor:pointer;padding:0;font:inherit;color:var(--grafite);display:flex;flex-direction:column;justify-content:flex-end;position:relative;text-align:left;-webkit-text-fill-color:currentColor}
+.folha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.folha span{position:relative;display:block;padding:6px 7px;font-size:12px;line-height:1.2;background:color-mix(in srgb,var(--cartao) 88%,transparent)}
+.folha span small{display:block;color:var(--suave)}
+.foto-g{width:100%;border-radius:10px;display:block;margin:0 0 10px}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Estante */
+.texto{cursor:pointer}
+.texto .orig{display:none;margin-top:8px;font-style:italic;color:var(--suave)}
+.texto.ver .orig{display:block}
+
+/* Carta em tela cheia */
+#flow{position:fixed;inset:0;background:var(--papel);z-index:30;display:none;overflow:auto}
+#flow.on{display:block}
+#flow .pagina{min-height:100%;display:flex;flex-direction:column}
+.fl-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fl-pos{font-size:13px;color:var(--suave)}
+.fl-corpo{flex:1}
+.fl-pe{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:20px;position:sticky;bottom:0;background:var(--papel);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.passo{font-size:1.32em;line-height:1.4;margin:10px 0 16px}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
+.run{background:#1c1d20;color:#ecebe6;border-radius:18px;padding:22px 16px;text-align:center;margin:8px 0}
+.run.olhar{background:#2d3542}
+.run-rot{font-size:1.15em;min-height:2.8em;display:flex;align-items:center;justify-content:center}
+.run-num{font-size:min(26vw,120px);font-weight:600;line-height:1;margin:10px 0;font-variant-numeric:tabular-nums}
+.run-sub{color:#a3a7ad;font-size:14px}
+.run .bt{background:#ecebe6;color:#1c1d20}
+.run .bt.sec{background:transparent;color:#ecebe6;border-color:#55595f}
+.toque{font:inherit;font-size:2em;font-weight:600;width:100%;min-height:150px;border-radius:18px;border:2px solid var(--linha);background:var(--cartao);color:var(--grafite);cursor:pointer;margin:8px 0}
+.fonte{border-left:3px solid var(--acento);padding:8px 12px;background:var(--cartao);border-radius:0 12px 12px 0;margin:14px 0;cursor:pointer}
+.fonte .orig{display:none;margin-top:6px;font-style:italic;color:var(--suave)}
+.fonte.ver .orig{display:block}
+.foto-prev{max-width:100%;max-height:260px;border-radius:10px;display:block;margin:8px 0}
+@media (max-width:420px){ .grade .cl{display:none} .grade .cc{display:inline} .grade{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px} .cel{font-size:10.5px;min-height:54px} .hoje-grade{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px} }
+
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+/*NOTICIAS-CSS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
+   copiado por familia/aplicar.py entre as marcas NOTICIAS-CSS.
+   Usa as variáveis --f-bg --f-paper --f-ink --f-muted --f-line --f-acento.
+   ===================================================================== */
+.f-noti-tem .f-noti-ponto{overflow:visible}
+.f-noti-tem .f-noti-ponto:not(.f-cfg):not(.cfg-btn){position:relative}
+.f-noti-tem .f-noti-ponto::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--f-noti,#c8432b);box-shadow:0 0 0 2px var(--f-paper);pointer-events:none}
+.fni-ponto{display:none;width:10px;height:10px;border-radius:50%;background:var(--f-noti,#c8432b);vertical-align:middle;margin:0 6px;flex:none}
+.f-noti-tem .fni-ponto{display:inline-block}
+
+#f-noti-aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;width:min(440px,calc(100% - 24px));background:var(--f-paper);color:var(--f-ink);border:1px solid var(--f-line);border-left:5px solid var(--f-acento);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-family:var(--f-sans,system-ui,sans-serif);animation:fnaEntra .35s ease-out}
+#f-noti-aviso button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+#f-noti-aviso .fna-ver{flex:1;text-align:left;padding:10px 12px;min-width:0}
+#f-noti-aviso .fna-ver b{display:block;font-weight:600}
+#f-noti-aviso .fna-ver small{display:block;color:var(--f-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f-noti-aviso .fna-x{padding:0 14px;font-size:22px;color:var(--f-muted)}
+@keyframes fnaEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#f-noti-aviso{animation:none}}
+
+dialog.f-noti{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans,system-ui,sans-serif)}
+dialog.f-noti[open]{display:flex;flex-direction:column}
+dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
+.fn-head{padding:20px 22px 12px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.fn-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--f-acento);border-radius:18px 18px 0 0}
+.fn-kicker{color:var(--f-acento);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fn-head h2{font-family:var(--f-serif,Georgia,serif);font-weight:600;margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--f-ink)}
+.fn-head p{margin:0;color:var(--f-muted);font-size:14px}
+.fn-body{padding:6px 22px 6px;overflow:auto;flex:1 1 auto}
+.fn-item{padding:14px 0;border-bottom:1px solid var(--f-line)}
+.fn-item:last-child{border-bottom:0}
+.fn-data{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f-muted);font-weight:600}
+.fn-novo{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--f-noti,#c8432b);color:#fff;font-size:11px;letter-spacing:.04em;vertical-align:1px}
+.fn-item h3{font-family:var(--f-serif,Georgia,serif);font-weight:600;font-size:19px;line-height:1.2;margin:4px 0 6px;color:var(--f-ink)}
+.fn-item ul{margin:0;padding-left:20px}
+.fn-item li{margin:0 0 5px;line-height:1.4}
+.fn-foot{display:flex;justify-content:flex-end;padding:12px 22px 18px;flex:none;border-top:1px solid var(--f-line)}
+.fn-foot button{font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;border:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+/*NOTICIAS-CSS-FIM*/
+</style>
+</head>
+<body>
+<div class="pagina"><div id="topo"></div><main id="main"></main></div>
+<div id="flow" role="dialog" aria-modal="true" aria-label="Carta"><div class="pagina" id="flowIn"></div></div>
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+/*NOTICIAS-JS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
+   Arquivo-mestre: Projetos Claude/familia/noticias.js, copiado para cada
+   app por familia/aplicar.py entre as marcas NOTICIAS-JS.
+   Uso no app:
+     const NOTICIAS = [{id:"2026-12-01", titulo:"…", itens:["…","…"]}, …]  (mais recente primeiro;
+       id = data AAAA-MM-DD, com sufixo -b, -c se houver duas no mesmo dia)
+     fNotiIniciar({lista:NOTICIAS, chave:"app-noticias", app:"Nome", artigo:"na", jaUsava:true/false});
+   O botão ⚙ e o item "Notícias" dos ajustes levam a classe "f-noti-ponto"
+   (ganham um ponto no canto quando há novidade; <span class="fni-ponto"></span> é um ponto em linha) e chamam fNoticias(). Um elemento com a
+   classe "fni-sub" recebe o resumo ("1 novidade · 1 de dezembro de 2026").
+   ===================================================================== */
+let F_NOTI = null;
+const fNotiEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fNotiData = id => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+
+function fNotiIniciar(o){
+  F_NOTI = o;
+  let visto = null;
+  try{ visto = localStorage.getItem(o.chave); }catch(e){}
+  if(visto == null){
+    /* primeira vez com Notícias: quem já usava o app vê a última novidade; quem chegou agora não vê nada marcado */
+    const ref = o.lista[o.jaUsava ? 1 : 0];
+    visto = ref ? ref.id : "";
+    fNotiGuardar(visto);
+  }
+  F_NOTI.visto = visto;
+  fNotiMarca();
+  if(fNotiNovas() > 0) setTimeout(fNotiAviso, 900);
+}
+function fNotiGuardar(id){ if(F_NOTI) F_NOTI.visto = id; try{ localStorage.setItem(F_NOTI.chave, id); }catch(e){} }
+function fNotiNovas(){
+  if(!F_NOTI) return 0;
+  const i = F_NOTI.lista.findIndex(n => n.id === F_NOTI.visto);
+  return i < 0 ? F_NOTI.lista.length : i;
+}
+function fNotiMarca(){
+  document.documentElement.classList.toggle("f-noti-tem", fNotiNovas() > 0);
+  document.querySelectorAll(".fni-sub").forEach(e => e.textContent = fNotiResumo());
+}
+function fNotiVisto(){
+  if(F_NOTI && F_NOTI.lista[0]) fNotiGuardar(F_NOTI.lista[0].id);
+  fNotiMarca();
+  const a = document.getElementById("f-noti-aviso"); if(a) a.remove();
+}
+/* texto curto para o item dos ajustes */
+function fNotiResumo(){
+  if(!F_NOTI || !F_NOTI.lista[0]) return "";
+  const n = fNotiNovas();
+  return (n ? (n === 1 ? "1 novidade · " : n + " novidades · ") : "Última: ") + fNotiData(F_NOTI.lista[0].id);
+}
+
+/* aviso discreto no pé da tela, uma vez, depois de uma atualização */
+function fNotiAviso(){
+  if(document.getElementById("f-noti-aviso") || fNotiNovas() === 0) return;
+  const d = document.createElement("div");
+  d.id = "f-noti-aviso"; d.setAttribute("role", "status");
+  d.innerHTML = `<button type="button" class="fna-ver"><b>Novidades ${fNotiEsc(F_NOTI.artigo||"no")} ${fNotiEsc(F_NOTI.app||"app")}</b><small>${fNotiEsc(F_NOTI.lista[0].titulo)} ›</small></button>
+    <button type="button" class="fna-x" aria-label="Dispensar">×</button>`;
+  d.querySelector(".fna-ver").onclick = fNoticias;
+  d.querySelector(".fna-x").onclick = fNotiVisto;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 15000);
+}
+
+/* a lista completa */
+function fNoticias(){
+  if(!F_NOTI) return;
+  const novas = fNotiNovas();
+  let d = document.getElementById("f-noti");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-noti"; d.className = "f-noti";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.setAttribute("aria-label", "Notícias");
+  d.innerHTML = `<div class="fn-head"><div class="fn-kicker">${fNotiEsc(F_NOTI.app||"")}</div><h2>Notícias</h2>
+      <p>O que mudou em cada atualização.</p></div>
+    <div class="fn-body">${F_NOTI.lista.map((n, i) => `<section class="fn-item${i < novas ? " nova" : ""}">
+        <div class="fn-data">${fNotiEsc(fNotiData(n.id))}${i < novas ? ' <span class="fn-novo">novo</span>' : ""}</div>
+        <h3>${fNotiEsc(n.titulo)}</h3>
+        ${n.itens && n.itens.length ? `<ul>${n.itens.map(t => `<li>${fNotiEsc(t)}</li>`).join("")}</ul>` : ""}
+      </section>`).join("")}</div>
+    <div class="fn-foot"><button type="button" onclick="document.getElementById('f-noti').close()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".fn-body").scrollTop = 0;
+  fNotiVisto();
+  if(typeof F_NOTI.depois === "function") F_NOTI.depois();
+}
+/*NOTICIAS-JS-FIM*/
+
+const NOTICIAS = [
+  {id:"2026-12-01", titulo:"O Galpão abre, com a ala do Desenho", itens:[
+    "Primeira versão do Galpão: a Porta (sete primeiras folhas), o botão Emperrei e a escada do Traço inteira, com 15 cartas e 5 peças de prova.",
+    "As rodadas e o desenho de memória funcionam por sinal sonoro: dá para desenhar sem olhar a tela.",
+    "A Gaveta guarda as folhas, com nota e foto opcional, só neste aparelho.",
+    "As outras escadas do Desenho (Forma, Luz e valor, Cor, Composição) e as outras alas vêm nas próximas versões."]}
+];
+
+/*DADOS-INICIO*/
+const DADOS = {"alas":[{"id":"desenho","nome":"Desenho","acesa":true,"frentes":[{"id":"C","nome":"Clássica"},{"id":"E","nome":"Expressiva"},{"id":"X","nome":"Experimental"}],"portaAbreCom":5,"escadas":[{"id":"TR","nome":"Traço","degraus":[{"n":1,"cartas":{"C":"TR-1C","E":"TR-1E","X":"TR-1X"},"prova":"TR-1P"},{"n":2,"cartas":{"C":"TR-2C","E":"TR-2E","X":"TR-2X"},"prova":"TR-2P"},{"n":3,"cartas":{"C":"TR-3C","E":"TR-3E","X":"TR-3X"},"prova":"TR-3P"},{"n":4,"cartas":{"C":"TR-4C","E":"TR-4E","X":"TR-4X"},"prova":"TR-4P"},{"n":5,"cartas":{"C":"TR-5C","E":"TR-5E","X":"TR-5X"},"prova":"TR-5P"}]},{"id":"FO","nome":"Forma","emPreparo":true},{"id":"LV","nome":"Luz e valor","emPreparo":true},{"id":"CO","nome":"Cor","emPreparo":true},{"id":"CP","nome":"Composição","emPreparo":true}],"porta":["PF1","PF2","PF3","PF4","PF5","PF6","PF7"]},{"id":"fotografia","nome":"Fotografia","acesa":false},{"id":"artes-liberais","nome":"Artes Liberais","acesa":false},{"id":"mesa-protótipo","nome":"Mesa & Protótipo","acesa":false},{"id":"engenhocas","nome":"Engenhocas","acesa":false},{"id":"mecanismos","nome":"Mecanismos","acesa":false},{"id":"raiz-rumo","nome":"Raiz & Rumo","acesa":false}],"degraus":["Ver","Repetir","Firmar","Variar","Inventar"],"cartas":[{"id":"PF1","nome":"Arrumar a bancada","tipo":"porta","n":1,"material":"Lápis HB e um mais macio (2B a 6B), caneta esferográfica ou de ponta fina, borracha, papel (A4 comum ou caderno sem pauta), um apoio firme (prancheta ou papelão), fita crepe, boa luz vinda do lado oposto à mão que desenha.","passosIntro":"","passos":["Junte o kit num lugar só (caixa, estojo, gaveta).","Prenda uma folha no apoio com fita nos quatro cantos.","Segure o lápis mais longe da ponta do que quando escreve.","Trace uma linha só, de um lado a outro da folha, sem parar.","Escreva a data no canto."],"olhar":"A linha foi feita de um movimento só?","gaveta":"a primeira folha.","texto":"plinio-84"},{"id":"PF2","nome":"A sombra de quem parte","ref":"Traço","tipo":"porta","n":2,"material":"Lápis, folha presa na parede, uma luz pequena (lanterna do celular ou abajur), um objeto ou uma pessoa disposta a ficar parada.","passosIntro":"","passos":["Ponha a luz de modo que a sombra caia nítida na folha.","Contorne a sombra devagar, sem tirar o lápis da folha quando der.","Tire a luz e olhe só a linha.","Se foi o perfil de alguém, escreva o nome atrás."],"tempo":"Média e longa: contornar três sombras do mesmo objeto, de três ângulos.","olhar":"A linha reconhece a coisa, mesmo sem nada dentro?","ponte":"Luz e valor (a sombra).","texto":"plinio-151"},{"id":"PF3","nome":"Olhar pelo vão","ref":"Forma","tipo":"porta","n":3,"material":"Um retângulo de papelão com um furo retangular de uns 4 × 6 cm (o visor), lápis, papel.","passosIntro":"","passos":["Desenhe na folha um retângulo com a mesma proporção do furo.","Feche um olho e olhe por ele um canto da sala ou a mesa.","Desenhe só o que cabe no vão, nos mesmos lugares em que aparece nele.","Primeiro as formas grandes, depois as pequenas."],"tempo":"Média: dois vãos diferentes. Longa: o mesmo lugar, de perto e de longe.","olhar":"As coisas ficaram no lugar certo dentro do retângulo?","nota":"o visor vira ferramenta fixa do kit.","texto":"alberti-31"},{"id":"PF4","nome":"Cinco cinzas","ref":"Luz e valor","tipo":"porta","n":4,"material":"Lápis macio, papel, uma fruta ou uma xícara de cor clara, luz de um lado só.","passosIntro":"","passos":["Desenhe uma fila de cinco quadrados.","Deixe o primeiro branco e pinte o último o mais escuro que conseguir.","Faça os três do meio indo do claro ao escuro em passos iguais.","Olhe o objeto com os olhos meio fechados. Desenhe-o só com duas manchas: o lado claro e o lado escuro, sem contorno."],"olhar":"Os cinco passos estão parecidos uns com os outros? O objeto aparece sem linha?","texto":"ruskin-olho"},{"id":"PF5","nome":"A cor que o olho pede","ref":"Cor","tipo":"porta","n":5,"material":"Lápis de cor ou canetinhas, papel branco.","passosIntro":"","passos":["Pinte bem forte um quadrado de uns 3 cm, de uma cor só.","Olhe fixo para o centro dele durante 30 segundos (o app conta).","Olhe logo para uma parte branca do papel. Que cor aparece?","Pinte ao lado do quadrado a cor que você viu.","Repita com outra cor."],"olhar":"Que pares apareceram?","timers":{"2":30},"texto":"goethe-50"},{"id":"PF6","nome":"Três arranjos","ref":"Composição","tipo":"porta","n":6,"material":"Três objetos da casa, lápis, papel.","passosIntro":"","passos":["Desenhe três retângulos pequenos (uns 6 × 8 cm).","Arrume os objetos na mesa de um jeito e desenhe o arranjo no primeiro retângulo, só com formas simples, em 2 minutos.","Mude o arranjo (juntos, espalhados, um na frente) e desenhe no segundo. Depois no terceiro.","Escolha o que você gostaria de desenhar com calma. Marque com um X."],"olhar":"O que mudou de um retângulo para o outro?","timers":{"2":120},"texto":"dow-3"},{"id":"PF7","nome":"De lembrança","ref":"memória","tipo":"porta","n":7,"material":"Uma xícara, lápis, papel.","passosIntro":"","passos":["Olhar por 1 minuto, sem desenhar. Percorra o contorno com os olhos.","Esconder: cubra a xícara ou vire de costas.","Desenhar de lembrança, sem olhar de novo.","Comparar: destape e veja o que a lembrança guardou e o que perdeu.","Repita com 30 segundos de olhar."],"olhar":"O segundo desenho guardou mais ou menos que o primeiro?","fimPorta":"\"Antes de dormir, refaça de cabeça o desenho de hoje.\" (Leonardo §496)","mecRef":"memória.","memoria":[60,30],"texto":"lecoq","fim":"leonardo-496"},{"id":"TR-1C","nome":"O ponto e as linhas","tipo":"carta","escada":"TR","degrau":1,"frente":"C","material":"Lápis, papel.","passosIntro":"","passos":["Marque um ponto. Puxe dele uma reta até outro ponto.","Faça um círculo, de um só movimento.","Faça uma curva livre, que vai e volta como uma cobra.","Procure na sala cinco retas e cinco curvas (quinas, fios, bordas). Desenhe cada uma do tamanho e na inclinação em que a vê, sem o objeto: só a linha."],"tempo":"Média: dez de cada. Longa: uma página inteira só com as linhas de um cômodo.","olhar":"As inclinações batem com as que você viu?","texto":"durer-1"},{"id":"TR-1E","nome":"O braço inteiro","tipo":"carta","escada":"TR","degrau":1,"frente":"E","material":"Folha grande (ou quatro A4 emendadas com fita) presa na parede ou no chão, lápis macio ou giz de cera.","passosIntro":"","passos":["De pé, braço esticado, segure o lápis pela ponta de trás.","Rodada 1 (1 min): linhas longas de um lado a outro, movendo o ombro, não o punho.","Rodada 2 (1 min): círculos grandes, sem parar.","Rodada 3 (1 min): ondas, rápidas e lentas.","Rodada 4 (2 min): desenhe uma cadeira inteira, só com esse movimento grande."],"tempo":"Média e longa: mais rodadas, trocando de braço na metade.","olhar":"Onde a linha ficou mais solta?","ponte":"Coxia e Clareira (o gesto que vem do corpo todo).","mecRef":"rodadas.","rodadas":{"10":[[60,"Linhas longas, de um lado a outro, movendo o ombro"],[60,"Círculos grandes, sem parar"],[60,"Ondas, rápidas e lentas"],[120,"Uma cadeira inteira, só com o movimento grande"]],"20":[[60,"Linhas longas, de um lado a outro, movendo o ombro"],[60,"Círculos grandes, sem parar"],[60,"Ondas, rápidas e lentas"],[120,"Uma cadeira inteira, só com o movimento grande"],[60,"Linhas longas, de um lado a outro, movendo o ombro (outro braço)"],[60,"Círculos grandes, sem parar (outro braço)"],[60,"Ondas, rápidas e lentas (outro braço)"],[120,"Uma cadeira inteira, só com o movimento grande (outro braço)"]],"40":[[60,"Linhas longas, de um lado a outro, movendo o ombro"],[60,"Círculos grandes, sem parar"],[60,"Ondas, rápidas e lentas"],[120,"Uma cadeira inteira, só com o movimento grande"],[60,"Linhas longas, de um lado a outro, movendo o ombro (outro braço)"],[60,"Círculos grandes, sem parar (outro braço)"],[60,"Ondas, rápidas e lentas (outro braço)"],[120,"Uma cadeira inteira, só com o movimento grande (outro braço)"],[60,"Linhas longas, de um lado a outro, movendo o ombro"],[60,"Círculos grandes, sem parar"],[60,"Ondas, rápidas e lentas"],[120,"Uma cadeira inteira, só com o movimento grande"],[60,"Linhas longas, de um lado a outro, movendo o ombro (outro braço)"],[60,"Círculos grandes, sem parar (outro braço)"],[60,"Ondas, rápidas e lentas (outro braço)"],[120,"Uma cadeira inteira, só com o movimento grande (outro braço)"]]}},{"id":"TR-1X","nome":"Linhas achadas","tipo":"carta","escada":"TR","degrau":1,"frente":"X","material":"Caderno pequeno, lápis. Uma volta pela casa, pela rua ou por um parque.","passosIntro":"","passos":["Ande procurando linhas, não coisas: rachaduras, fios, veios de madeira, sombra de galho, a borda de uma poça.","Copie cada uma do jeito que está, sem desenhar a coisa em volta.","Ao lado, escreva onde a encontrou.","Junte oito linhas na mesma página."],"olhar":"Alguma dessas linhas você nunca tinha notado?"},{"id":"TR-1P","nome":"Folha de linhas","tipo":"prova","escada":"TR","degrau":1,"frente":"P","material":"Caneta, papel.","passosIntro":"Numa folha só, a lápis ou caneta","passos":["10 retas de uns 10 cm, paralelas, na horizontal","10 na vertical","5 círculos","5 curvas de serpente","1 espiral, de dentro para fora."],"olhar":"","espelho":{"ver":"olhe a folha de cabeça para baixo e marque","lista":["Cada linha foi feita de um movimento só, sem emendas","As retas ficaram mais ou menos paralelas","Os círculos fecharam"]}},{"id":"TR-2C","nome":"De ponto a ponto","tipo":"carta","escada":"TR","degrau":2,"frente":"C","material":"Caneta, papel.","passosIntro":"","passos":["Marque dois pontos a uns 10 cm um do outro.","Faça o movimento no ar duas ou três vezes, sem encostar.","Olhe para o ponto de chegada, não para a ponta da caneta, e trace de uma vez.","Repita em todas as direções até encher a página."],"tempo":"Média: duas páginas, a segunda com pontos a 20 cm. Longa: três páginas, e na terceira formas (triângulo, quadrado, estrela) feitas só de ponto a ponto.","olhar":"Quantas linhas chegaram no ponto?","texto":"cennini-28b"},{"id":"TR-2E","nome":"Gesto de 30 segundos","tipo":"carta","escada":"TR","degrau":2,"frente":"E","material":"Caneta, papel, modelos reais ao redor (gente da casa, um gato, objetos, a rua pela janela). O app não mostra imagens.","passosIntro":"","passos":["A cada sinal, escolha um modelo novo (ou o mesmo, de outro lado).","Em 30 segundos, pegue o movimento, não o contorno: a linha que atravessa a coisa de ponta a ponta, a direção, o peso.","Não termine. No sinal, largue e comece outro."],"tempo":"Média: 20 rodadas. Longa: 20 de 30 s e mais 5 de 2 min.","olhar":"Em quais o movimento apareceu?","ponte":"Roda de croqui.","fonte":"desenho de gesto de Nicolaïdes (paráfrase).","mecRef":"rodadas, 10 × 30 s, com sinal sonoro.","rodadas":{"10":[[30,"Gesto 1 de 10"],[30,"Gesto 2 de 10"],[30,"Gesto 3 de 10"],[30,"Gesto 4 de 10"],[30,"Gesto 5 de 10"],[30,"Gesto 6 de 10"],[30,"Gesto 7 de 10"],[30,"Gesto 8 de 10"],[30,"Gesto 9 de 10"],[30,"Gesto 10 de 10"]],"20":[[30,"Gesto 1 de 20"],[30,"Gesto 2 de 20"],[30,"Gesto 3 de 20"],[30,"Gesto 4 de 20"],[30,"Gesto 5 de 20"],[30,"Gesto 6 de 20"],[30,"Gesto 7 de 20"],[30,"Gesto 8 de 20"],[30,"Gesto 9 de 20"],[30,"Gesto 10 de 20"],[30,"Gesto 11 de 20"],[30,"Gesto 12 de 20"],[30,"Gesto 13 de 20"],[30,"Gesto 14 de 20"],[30,"Gesto 15 de 20"],[30,"Gesto 16 de 20"],[30,"Gesto 17 de 20"],[30,"Gesto 18 de 20"],[30,"Gesto 19 de 20"],[30,"Gesto 20 de 20"]],"40":[[30,"Gesto 1 de 20"],[30,"Gesto 2 de 20"],[30,"Gesto 3 de 20"],[30,"Gesto 4 de 20"],[30,"Gesto 5 de 20"],[30,"Gesto 6 de 20"],[30,"Gesto 7 de 20"],[30,"Gesto 8 de 20"],[30,"Gesto 9 de 20"],[30,"Gesto 10 de 20"],[30,"Gesto 11 de 20"],[30,"Gesto 12 de 20"],[30,"Gesto 13 de 20"],[30,"Gesto 14 de 20"],[30,"Gesto 15 de 20"],[30,"Gesto 16 de 20"],[30,"Gesto 17 de 20"],[30,"Gesto 18 de 20"],[30,"Gesto 19 de 20"],[30,"Gesto 20 de 20"],[120,"Gesto longo 1 de 5"],[120,"Gesto longo 2 de 5"],[120,"Gesto longo 3 de 5"],[120,"Gesto longo 4 de 5"],[120,"Gesto longo 5 de 5"]]}},{"id":"TR-2X","nome":"A outra mão","tipo":"carta","escada":"TR","degrau":2,"frente":"X","material":"Caneta, papel.","passosIntro":"","passos":["Refaça a página do TR-2C (de ponto a ponto) com a mão que não escreve.","Depois desenhe uma xícara com essa mão, em 3 minutos.","Ponha ao lado de um desenho da mão de sempre."],"olhar":"A outra mão fez alguma linha que a de sempre não faz?","timers":{"2":180}},{"id":"TR-2P","nome":"Cem linhas","tipo":"prova","escada":"TR","degrau":2,"frente":"P","material":"Caneta, papel.","passosIntro":"","passos":["uma página de retas de ponto a ponto a caneta, em todas as direções: 100 linhas no total, com o app contando de 10 em 10 por toque."],"olhar":"","espelho":{"ver":"olhe a folha de longe e marque","lista":["A maioria das linhas chegou no ponto","As linhas estão retas, sem tremer no meio","As últimas estão melhores que as primeiras"]},"contador":100},{"id":"TR-3C","nome":"O quadrado de seda","tipo":"carta","escada":"TR","degrau":3,"frente":"C","material":"Caneta fina, papel.","passosIntro":"","passos":["Desenhe um quadrado de uns 4 cm.","Encha-o de linhas paralelas bem juntas, numa direção, sem passar da borda.","Por cima, outra camada em outra direção. Depois outra.","Continue até o quadrado ficar de um cinza igual, sem nenhuma linha se destacando."],"tempo":"Média: dois quadrados, um cinza claro e um escuro. Longa: uma faixa do claro ao escuro em cinco quadrados (ponte com Luz e valor).","olhar":"De longe, parece um tecido cinza ou parece uma grade?","texto":"ruskin-seda"},{"id":"TR-3E","nome":"Contorno lento","tipo":"carta","escada":"TR","degrau":3,"frente":"E","material":"Caneta, papel. Modelo: a sua outra mão, uma planta, um sapato.","passosIntro":"","passos":["Ponha a ponta da caneta no papel e os olhos num ponto da borda do modelo.","Mova os olhos pela borda bem devagar, como uma formiga andando, e deixe a caneta ir junto.","Não olhe o papel. Pode espiar só uma vez, se perder o lugar.","Quando a borda entrar para dentro (uma dobra, uma unha), siga também."],"tempo":"Média: 10 min. Longa: 2 × 15 min.","olhar":"O desenho ficou torto, e isso é esperado. Em que trecho a linha parece ter sentido a forma?","fonte":"desenho de contorno de Nicolaïdes (paráfrase).","mecRef":"lento (5 min, um sinal no fim).","lento":{"10":[300],"20":[600],"40":[900,900]}},{"id":"TR-3X","nome":"Linha contínua","tipo":"carta","escada":"TR","degrau":3,"frente":"X","material":"Caneta, papel.","passosIntro":"","passos":["Escolha um objeto com partes (uma bicicleta, uma cadeira, um molho de chaves).","Desenhe-o inteiro sem tirar a caneta do papel. Para ir de uma parte a outra, passe por cima do que já fez.","Faça três vezes: em 5 min, em 2 min e em 1 min."],"olhar":"Qual dos três tem mais vida?","rodadas":{"10":[[300,"Linha contínua em 5 minutos"],[120,"Agora em 2 minutos"],[60,"Agora em 1 minuto"]]}},{"id":"TR-3P","nome":"A linha de Apeles","tipo":"prova","escada":"TR","degrau":3,"frente":"P","material":"Caneta, papel.","passosIntro":"","passos":["A caneta, trace uma reta de 15 cm, a mais fina e firme que conseguir.","Trace outra ao lado, o mais perto possível, sem encostar.","Depois uma terceira, entre as duas, se couber.","Logo abaixo, faça um quadrado de seda de 3 cm."],"olhar":"","espelho":{"ver":"olhe a folha contra a luz e marque","lista":["As linhas não se encostaram","Cada linha manteve a mesma grossura do começo ao fim","O quadrado ficou cinza por igual"]},"texto":"plinio-81"},{"id":"TR-4C","nome":"Linha que pesa","tipo":"carta","escada":"TR","degrau":4,"frente":"C","material":"Caneta ou lápis macio, papel. Um desenho de mestre para copiar (por exemplo, um estudo de Dürer ou Holbein, em domínio público; a fonte das imagens está pendente).","passosIntro":"","passos":["Copie só o contorno do desenho de mestre, com linha fina e igual.","Ao lado, copie de novo, agora variando o peso: mais grossa onde a forma vira para a sombra ou fica embaixo, mais fina onde pega luz ou se afasta.","Compare as duas."],"tempo":"Média: depois, faça o mesmo com um objeto real. Longa: o mesmo com três objetos.","olhar":"A segunda cópia parece ter volume?","texto":"cennini-27"},{"id":"TR-4E","nome":"A mesma xícara, cinco vezes","tipo":"carta","escada":"TR","degrau":4,"frente":"E","material":"Caneta, papel, uma xícara.","passosIntro":"Desenhe a mesma xícara cinco vezes, uma a cada sinal, cada uma num jeito de linha","passos":["Calma","Com pressa","Com raiva","Com preguiça","Com cuidado, como se fosse dar de presente."],"olhar":"Dá para saber qual é qual sem ler?","ponte":"Coxia (as qualidades do movimento).","mecRef":"rodadas, 5 × 1 min.","rodadas":{"10":[[60,"Xícara 1: calma"],[60,"Xícara 2: com pressa"],[60,"Xícara 3: com raiva"],[60,"Xícara 4: com preguiça"],[60,"Xícara 5: com cuidado, como se fosse dar de presente"]]}},{"id":"TR-4X","nome":"A linha passeia","tipo":"carta","escada":"TR","degrau":4,"frente":"X","material":"Caneta, papel.","passosIntro":"","passos":["Deixe a linha andar à toa pela folha durante 1 minuto, sem destino, sem tirar a caneta.","Marque cinco pontos na folha. A linha agora passeia, mas precisa passar por todos.","Duas linhas (uma de lápis, outra de caneta) passeiam juntas: uma vai, a outra responde.","Olhe o resultado e, se aparecer alguma coisa (um rosto, um bicho), reforce só o que já está lá."],"olhar":"","timers":{"1":60},"texto":"leonardo-508"},{"id":"TR-4P","nome":"Uma coisa, três linhas","tipo":"prova","escada":"TR","degrau":4,"frente":"P","material":"Caneta, papel.","passosIntro":"Um mesmo objeto, três vezes, na mesma folha","passos":["Com linha que pesa","Em gesto de 30 segundos","Em linha contínua."],"olhar":"","espelho":{"ver":"ponha a folha longe e marque","lista":["As três se parecem com o objeto","As três são diferentes entre si","Em pelo menos uma, a linha diz alguma coisa sem precisar de sombra"]}},{"id":"TR-5C","nome":"De lembrança","tipo":"carta","escada":"TR","degrau":5,"frente":"C","material":"Caneta, papel, um objeto com detalhes (uma tesoura, uma chave antiga, um sapato).","passosIntro":"","passos":["Olhar por 30 segundos e desenhar de lembrança.","Olhar por 15 segundos e desenhar de novo.","No dia seguinte, sem olhar nada, desenhe o objeto uma terceira vez (o app lembra disso na Bancada).","Comparar as três com o objeto."],"tempo":"Longa: o mesmo com uma pessoa da casa (pose de 1 min, depois desenhar de lembrança).","olhar":"O que a memória guarda primeiro, e o que ela inventa?","mecRef":"memória, com tempos menores que os da Porta.","memoria":[30,15],"amanha":"Desenhe de lembrança, sem olhar, o objeto da carta De lembrança. Depois compare as três folhas.","texto":"lecoq","fim":"leonardo-496"},{"id":"TR-5E","nome":"Desenhar junto","tipo":"carta","escada":"TR","degrau":5,"frente":"E","material":"Dois papéis, duas canetas, alguém disposto.","passosIntro":"","passos":["Ensine a outra pessoa um exercício que você já fez (de ponto a ponto, gesto de 30 segundos ou contorno lento), em 2 minutos de explicação.","Façam juntos, lado a lado, com o app marcando o tempo.","Troquem as folhas e digam uma coisa boa e uma pergunta sobre a folha do outro.","Registre: o que ensinou, e a quem (iniciais)."],"olhar":"","ponte":"Roda de croqui; Oficina (\"Mestre é passar adiante\").","mecRef":"passar adiante.","adiante":true,"texto":"leonardo-495"},{"id":"TR-5X","nome":"Regra minha","tipo":"carta","escada":"TR","degrau":5,"frente":"X","material":"Caneta, papel.","passosIntro":"","passos":["Releia na Gaveta suas folhas da escada Traço.","Invente um exercício de linha com uma regra só (exemplos: \"só linhas retas\", \"uma linha por segundo\", \"desenhar só o espaço entre as coisas\", \"a linha não pode cruzar outra\").","Escreva a regra numa frase.","Faça o exercício por 10 minutos."],"olhar":"A regra te obrigou a ver alguma coisa nova?","gaveta":"a regra vai como \"regra minha\" e pode virar carta própria, que aparece na escada com a marca da pessoa.","mecRef":"regra.","regra":true,"timers":{"4":600}},{"id":"TR-5P","nome":"Um desenho para alguém","tipo":"prova","escada":"TR","degrau":5,"frente":"P","material":"Caneta, papel.","passosIntro":"","passos":["Escolha alguém e uma coisa que tenha a ver com essa pessoa (o objeto dela, a janela dela, o rosto dela, se ela posar).","Faça um desenho só de linha, com tudo o que a escada ensinou. Sem pressa: pode levar mais de um dia.","Assine com as iniciais e a data.","Entregue em mão. Não poste."],"olhar":"","espelho":{"ver":"antes de entregar, olhe no espelho e marque","lista":["A linha é firme onde precisa, e solta onde pode","O desenho tem peso: as linhas não são todas iguais","Fiz para essa pessoa, não para mostrar"]},"gaveta":"foto opcional antes de entregar e o registro \"entregue a …\" (iniciais).","fecha":"Escada do Traço percorrida. As folhas estão na Gaveta.","entregue":true,"texto":"leonardo-530"}],"emperrei":[{"id":"E1","nome":"Trocar de frente","txt":"Abre a carta da mesma escada e degrau numa das outras duas frentes.","fala":"A mesma lição por outro caminho: a carta irmã, em outra frente."},{"id":"E2","nome":"Um minuto","txt":"Cronômetro de 1 min: desenhe qualquer coisa que esteja na sua frente, sem apagar. No fim: \"Feito vale.\"","fala":"Um minuto cronometrado. Desenhe o que está na sua frente, sem apagar. Feito vale.","rodadas":{"10":[[60,"Um minuto: desenhe o que está na sua frente, sem apagar"]]}},{"id":"E3","nome":"De cabeça para baixo","txt":"Vire o modelo (ou a cópia, ou a sua folha) de cabeça para baixo e continue copiando as linhas como se fossem só formas, sem nomear o que são. (Ideia de Betty Edwards, em paráfrase.)","fala":"Vire o modelo, ou a sua folha, de cabeça para baixo. Copie as linhas como se fossem só formas, sem dar nome a nada.","fonte":"Betty Edwards (paráfrase)"},{"id":"E4","nome":"Mão trocada","txt":"Continue com a outra mão por 3 minutos. Aqui o torto é esperado.","fala":"Três minutos com a outra mão. Aqui o torto é esperado.","rodadas":{"10":[[180,"Continue com a outra mão"]]}},{"id":"E5","nome":"Voltar amanhã","txt":"Guarde a folha na Gaveta como está, com a nota \"parei aqui\". O app diz: \"Por hoje, chega.\" No dia seguinte, a Bancada oferece a mesma carta.","fala":"Guarde a folha como está, com a nota \"parei aqui\". Amanhã a Bancada oferece a mesma carta."}],"emperreiFrase":"Desenho que não sai também é desenho. Escolha uma saída.","textos":[{"id":"hugo-20","ref":"Hugo de São Vítor, Didascálicon II.20","lingua":"latim","original":"Mechanica septem scientias continet: lanificium, armaturam, navigationem, agriculturam, venationem, medicinam, theatricam. […] hae mechanicae appellantur, id est, adulterinae, quia de opere artificis agunt, quod a natura formam mutuatur.","traducao":"A mecânica contém sete saberes: a lã e o tecido, as armas e a construção, a navegação, a agricultura, a caça, a medicina e o teatro. […] Chamam-se mecânicas, isto é, \"bastardas\", porque tratam da obra do artífice, que toma emprestada a forma da natureza.","st":"ok"},{"id":"plinio-84","ref":"Plínio, o Velho, História Natural XXXV.84","lingua":"latim","original":"Apelli fuit alioqui perpetua consuetudo numquam tam occupatum diem agendi, ut non lineam ducendo exerceret artem, quod ab eo in proverbium venit.","traducao":"Apeles tinha ainda o costume constante de nunca deixar um dia, por mais ocupado, sem exercitar a arte traçando uma linha. Por causa dele, isso virou provérbio.","st":"ok"},{"id":"plinio-81","ref":"Plínio, o Velho, História Natural XXXV.81–83","lingua":"latim","original":"[…] adreptoque penicillo lineam ex colore duxit summae tenuitatis per tabulam. […] tertio colore lineas secuit nullum relinquens amplius subtilitati locum.","traducao":"Apeles pegou o pincel e traçou no painel uma linha de cor, de extrema finura. […] Na volta, com uma terceira cor, cortou as linhas dos dois, sem deixar mais lugar nenhum à finura.","st":"ok"},{"id":"plinio-151","ref":"Plínio, o Velho, História Natural XXXV.151","lingua":"latim","original":"Fingere ex argilla similitudines Butades Sicyonius figulus primus invenit Corinthi filiae opera, quae capta amore iuvenis, abeunte illo peregre, umbram ex facie eius ad lucernam in pariete lineis circumscripsit.","traducao":"O primeiro a modelar retratos em argila foi Butades, oleiro de Sícion, em Corinto, graças à filha. Apaixonada por um rapaz que ia partir para longe, ela contornou com linhas, na parede, a sombra do rosto dele à luz da lamparina.","st":"ok"},{"id":"cennini-27","ref":"Cennino Cennini, Il libro dell'arte, cap. XXVII","lingua":"italiano","original":"affatícati e dilèttati di ritrarre sempre le miglior cose, che trovar puoi per mano fatte di gran maestri.","traducao":"Esforce-se, e tenha prazer, em copiar sempre as melhores coisas que puder encontrar feitas pela mão de grandes mestres.","st":"ok"},{"id":"cennini-28a","ref":"Cennino Cennini, Il libro dell'arte, cap. XXVIII","lingua":"italiano","original":"Attendi, che la più perfetta guida che possa avere e migliore timone, si è la trionfal porta del ritrarre di naturale.","traducao":"Repare: o guia mais perfeito que você pode ter, e o melhor leme, é a porta triunfal de desenhar do natural.","st":"ok"},{"id":"cennini-28b","ref":"Cennino Cennini, Il libro dell'arte, cap. XXVIII","lingua":"italiano","original":"Continuando ogni dì non manchi disegnar qualche cosa, chè non sarà sì poco che non sia assai; e faratti eccellente pro.","traducao":"Continue, e não deixe nenhum dia de desenhar alguma coisa: por pouco que seja, será bastante, e lhe fará muito bem.","st":"ok"},{"id":"alberti-31","ref":"Leon Battista Alberti, De pictura II.31","lingua":"latim","original":"[…] velum filo tenuissimo et rare textum […] quod ipse inter familiares meos sum solitus appellare intercisionem, cuius ego usum nunc primum adinveni.","traducao":"[…] um véu de fio finíssimo e de trama rala […], que entre os meus amigos eu costumo chamar de intersecção, e cujo uso fui eu o primeiro a inventar.","st":"ok"},{"id":"durer-1","ref":"Albrecht Dürer, Underweysung der Messung (1525), livro I","lingua":"alemão antigo","original":"Diser aller ding anfang vnd end sind punckten […] Wenn nun diser punckt / von seynem ersten anfang / an eyn ander ende getzogen wirdet / so heyst es eyn Lini.","traducao":"O começo e o fim de todas estas coisas são pontos. […] Quando esse ponto é puxado do seu começo até outra ponta, chama-se linha.","st":"ok"},{"id":"ruskin-olho","ref":"John Ruskin, The Elements of Drawing (1857), carta I, nota ao §5","lingua":"inglês","original":"The whole technical power of painting depends on our recovery of what may be called the innocence of the eye […] as a blind man would see them if suddenly gifted with sight.","traducao":"Todo o poder técnico da pintura depende de recuperarmos o que se pode chamar de inocência do olho: […] ver as manchas de cor como um cego as veria se, de repente, ganhasse a vista.","st":"ok"},{"id":"ruskin-seda","ref":"John Ruskin, The Elements of Drawing (1857), carta I, exercício I, §8","lingua":"inglês","original":"try to fill in that square space with crossed lines, so completely and evenly […] it shall look like a square patch of gray silk or cloth","traducao":"Tente encher esse quadrado com linhas cruzadas, tão completa e uniformemente […] que ele pareça um retalho quadrado de seda ou de pano cinza.","st":"ok"},{"id":"goethe-50","ref":"Goethe, Zur Farbenlehre (1810), §50","lingua":"alemão","original":"welche ſich im Auge wechſelsweiſe fordern. So fordert Gelb das Violette, — Orange das Blaue, Purpur das Grüne","traducao":"[…] cores que se exigem mutuamente no olho. Assim o amarelo exige o violeta, o laranja exige o azul, o púrpura exige o verde.","st":"ok"},{"id":"lecoq","ref":"Horace Lecoq de Boisbaudran, L'éducation de la mémoire pittoresque (2ª ed. 1862), p. 21","lingua":"francês","original":"Procédant du simple au composé, le commençant doit donc apprendre par cœur et reproduire de mémoire les formes les plus simples […] on doit diminuer de plus en plus le temps pendant lequel le modèle est laissé à l'élève.","traducao":"Indo do simples ao composto, quem começa deve aprender de cor e reproduzir de memória as formas mais simples. […] Deve-se diminuir cada vez mais o tempo em que o modelo fica à vista do aluno.","st":"ok"},{"id":"dow-3","ref":"Arthur Wesley Dow, Composition (7ª ed., 1913), p. 7","lingua":"inglês","original":"In the space arts there are three structural elements with which harmonies may be built up","traducao":"Nas artes do espaço há três elementos de estrutura com os quais se constroem harmonias: a linha, o notan (o claro-escuro) e a cor.","st":"ok"},{"id":"leonardo-495","ref":"Leonardo da Vinci, cadernos (ed. Richter, 1883), §495","lingua":"inglês (tradução de Richter)","original":"I say and insist that drawing in company is much better than alone, for many reasons.","traducao":"Digo e insisto que desenhar em companhia é muito melhor do que sozinho, por muitas razões.","st":"tr"},{"id":"leonardo-496","ref":"Leonardo da Vinci, cadernos (ed. Richter, 1883), §496","lingua":"inglês (tradução de Richter)","original":"when in bed in the dark, to recall in fancy the external details of forms previously studied","traducao":"Na cama, no escuro, repasse na imaginação os contornos das formas que você estudou.","st":"tr"},{"id":"leonardo-508","ref":"Leonardo da Vinci, cadernos (ed. Richter, 1883), §508","lingua":"inglês (tradução de Richter)","original":"when you look at a wall spotted with stains, or with a mixture of stones, if you have to devise some scene","traducao":"Quando você olhar uma parede manchada, ou feita de pedras misturadas, e precisar inventar uma cena, poderá ver nela paisagens, batalhas, figuras.","st":"tr"},{"id":"leonardo-530","ref":"Leonardo da Vinci, cadernos (ed. Richter, 1883), §530","lingua":"inglês (tradução de Richter)","original":"when you paint you should have a flat mirror and often look at your work as reflected in it","traducao":"Quando pintar, tenha um espelho plano e olhe muitas vezes o seu trabalho refletido nele: os erros se veem melhor na obra dos outros, e o espelho torna a sua obra de outro.","st":"tr"}],"textoPorta":"hugo-20"};
+/*DADOS-FIM*/
+
+/* ================= BASE ================= */
+const KEY = "galpao-v1";
+const $ = s => document.querySelector(s);
+const esc = fEsc;
+const VEL = Math.max(1, +(new URLSearchParams(location.search).get("vel")) || 1);   // ?vel=30 acelera os cronômetros (teste)
+const C = Object.fromEntries(DADOS.cartas.map(c => [c.id, c]));
+const T = Object.fromEntries(DADOS.textos.map(t => [t.id, t]));
+const EMP = Object.fromEntries(DADOS.emperrei.map(e => [e.id, e]));
+const ALA = DADOS.alas[0];
+const FR = Object.fromEntries(ALA.frentes.map(f => [f.id, f.nome]));
+const ESC = Object.fromEntries(ALA.escadas.map(e => [e.id, e]));
+const FRENTES = ["C", "E", "X"];
+const VAZIO = () => ({v:1, ajustes:{som:true, voz:true, acesa:true, dur:10, semana:null, letra:"normal", tema:"auto"},
+  folhas:[], feitas:{}, provas:{}, total:0, jaSei:[], amanha:[], regras:[], proprias:[], passados:[],
+  ultima:null, ultFrente:null, boas:false, exportado:null});
+let S;
+try{ const o = JSON.parse(localStorage.getItem(KEY) || "null") || {}; S = Object.assign(VAZIO(), o); S.ajustes = Object.assign(VAZIO().ajustes, o.ajustes || {}); }
+catch(e){ S = VAZIO(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Não deu para guardar neste aparelho."); } }
+const pad = n => String(n).padStart(2, "0");
+const hoje = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const diasEntre = (a, b) => Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5);
+const dataBr = iso => (iso.length > 10 ? new Date(iso) : new Date(iso + "T12:00")).toLocaleDateString("pt-BR", {day:"numeric", month:"short", year:"numeric"});
+const fmt = s => `${Math.floor(s/60)}:${pad(Math.floor(s%60))}`;
+const minTxt = s => s < 60 ? `${s} s` : `${Math.round(s/60)} min`;
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function toast(msg){
+  let el = $("#toast");
+  if(!el){ el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--grafite);color:var(--papel);padding:10px 16px;border-radius:10px;z-index:60;font-size:.92em;max-width:90vw;text-align:center";
+    document.body.appendChild(el); }
+  el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600);
+}
+function baixar(nome, txt, tipo = "application/json"){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type:tipo})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ================= SOM, VOZ E TELA ACESA ================= */
+let AC = null;
+function ac(){ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); return AC; }
+function tom(freq, ini, dur, vol){
+  const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + ini;
+  o.type = "triangle"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function sinalInicio(){ if(!S.ajustes.som) return; try{ tom(523, 0, 0.4, 0.4); }catch(e){} }
+function sinalFim(){ if(!S.ajustes.som) return; try{ tom(784, 0, 0.45, 0.35); tom(784, 0.32, 0.7, 0.35); }catch(e){} }
+function sinalSuave(){ if(!S.ajustes.som) return; try{ tom(659, 0, 1.8, 0.22); }catch(e){} }
+function falar(t){
+  if(!S.ajustes.voz || !S.ajustes.som || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR";
+    const v = speechSynthesis.getVoices().find(v => /^pt/i.test(v.lang)); if(v) u.voice = v; u.rate = 0.95; speechSynthesis.speak(u); }catch(e){}
+}
+let WAKE = null;
+async function acender(){ if(!S.ajustes.acesa || WAKE) return; try{ if(navigator.wakeLock){ WAKE = await navigator.wakeLock.request("screen"); WAKE.addEventListener("release", () => WAKE = null); } }catch(e){} }
+function apagar(){ try{ WAKE && WAKE.release(); }catch(e){} WAKE = null; }
+
+/* ================= FOTOS (IndexedDB, só no aparelho) ================= */
+let DB = null;
+function idb(){
+  if(DB) return Promise.resolve(DB);
+  return new Promise((ok, err) => { const r = indexedDB.open("galpao-fotos", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("fotos");
+    r.onsuccess = () => { DB = r.result; ok(DB); }; r.onerror = () => err(r.error); });
+}
+async function fotoOp(modo, fn){
+  const db = await idb();
+  return new Promise((ok, err) => { const tx = db.transaction("fotos", modo), st = tx.objectStore("fotos"); const req = fn(st);
+    tx.oncomplete = () => ok(req ? req.result : undefined); tx.onerror = () => err(tx.error); });
+}
+const fotoPut = (id, blob) => fotoOp("readwrite", st => st.put(blob, id));
+const fotoGet = id => fotoOp("readonly", st => st.get(id));
+const fotoDel = id => fotoOp("readwrite", st => st.delete(id));
+async function reduzir(file){
+  const url = URL.createObjectURL(file), img = new Image();
+  await new Promise((ok, err) => { img.onload = ok; img.onerror = err; img.src = url; });
+  const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+  cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+  return new Promise(ok => cv.toBlob(ok, "image/jpeg", 0.82));
+}
+let URLS = [];
+function soltarURLs(){ URLS.forEach(u => URL.revokeObjectURL(u)); URLS = []; }
+async function pintarFotos(raiz){
+  if(!raiz) return;
+  for(const el of raiz.querySelectorAll("img[data-foto]")){
+    try{ const b = await fotoGet(el.dataset.foto); if(b){ const u = URL.createObjectURL(b); URLS.push(u); el.src = u; } else el.remove(); }catch(e){ el.remove(); }
+  }
+}
+
+/* ================= PROGRESSO ================= */
+const portaFeitas = () => ALA.porta.filter(id => S.feitas[id]).length;
+const portaOk = () => portaFeitas() >= ALA.portaAbreCom;
+function aberto(e, n){
+  const es = ESC[e]; if(!es || !es.degraus) return false;
+  if(S.jaSei.includes(e + "/" + n)) return true;
+  if(n === 1) return portaOk();
+  if(!aberto(e, n - 1)) return false;
+  const d = es.degraus[n - 2];
+  return FRENTES.filter(f => S.feitas[d.cartas[f]]).length >= 2 && !!S.provas[d.prova];
+}
+function cartaAberta(c){
+  if(!c) return false;
+  if(c.tipo === "porta" || c.tipo === "propria") return true;
+  return aberto(c.escada, c.degrau);
+}
+function rotuloCarta(c){
+  if(c.tipo === "porta") return "Porta · Primeiras folhas";
+  if(c.tipo === "propria") return ESC[c.escada].nome + " · carta sua";
+  return `${ESC[c.escada].nome} · ${c.degrau} ${DADOS.degraus[c.degrau-1]} · ${c.tipo === "prova" ? "peça de prova" : FR[c.frente]}`;
+}
+function sugestao(){
+  const pf = ALA.porta.find(id => !S.feitas[id]);
+  if(!portaOk()) return {id:pf, rot:"Porta · Primeiras folhas"};
+  const ok = e => e && ESC[e] && ESC[e].degraus;
+  const e = ok(S.ajustes.semana) ? S.ajustes.semana : (ok(S.ultima) ? S.ultima : "TR");
+  const es = ESC[e], pre = (S.ajustes.semana === e ? "Escada da semana · " : "");
+  let top = 0; for(let n = 1; n <= 5; n++) if(aberto(e, n)) top = n;
+  if(top === 0) return pf ? {id:pf, rot:"Porta · Primeiras folhas"} : {id:es.degraus[0].cartas.C, rot:pre + es.nome};
+  const d = es.degraus[top - 1];
+  const faltam = FRENTES.map(f => d.cartas[f]).filter(id => !S.feitas[id]);
+  if(faltam.length <= 1 && !S.provas[d.prova]) return {id:d.prova, rot:pre + es.nome};
+  if(faltam.length){
+    const k = S.ultFrente ? FRENTES.indexOf(S.ultFrente) + 1 : 0;
+    const ord = FRENTES.slice(k).concat(FRENTES.slice(0, k));
+    const f = ord.find(f => faltam.includes(d.cartas[f]));
+    return {id:d.cartas[f], rot:pre + es.nome};
+  }
+  const todas = es.degraus.flatMap(x => FRENTES.map(f => x.cartas[f]));
+  todas.sort((a, b) => (S.feitas[a] || 0) - (S.feitas[b] || 0));
+  return {id:todas[0], rot:pre + es.nome + " · percorrida"};
+}
+function lembretes(){
+  const h = hoje();
+  S.amanha = S.amanha.filter(l => diasEntre(l.desde, h) <= 3);
+  return S.amanha.filter(l => diasEntre(l.desde, h) >= 1);
+}
+
+/* ================= CARTAS ================= */
+const ICO = {
+  porta:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 21V10l9-6 9 6v11z"/><path d="M7 21v-8h10v8M7 13l10 8M17 13 7 21"/></g>',
+  traco:'<path d="M3 17c4-8 7 4 11-4s5-6 7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3" cy="17" r="1.7" fill="currentColor"/>',
+  prova:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g>'
+};
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : "var(--e-tr)";
+const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : ICO.traco);
+function cartaHTML(c, extra = {}){
+  return fCarta(Object.assign({c:corDe(c), icone:icoDe(c), naipe:c.tipo === "porta" ? "Porta" : ESC[c.escada].nome,
+    num:c.tipo === "porta" ? c.n : (c.degrau || null), titulo:c.nome,
+    sub:c.tipo === "porta" ? (c.ref || "Primeiras folhas") : (c.tipo === "prova" ? "peça de prova" : (c.tipo === "propria" ? "carta sua" : FR[c.frente])),
+    meta:c.degrau ? DADOS.degraus[c.degrau-1] : "",
+    feita:!!S.feitas[c.id], fechada:!cartaAberta(c), acao:`fichaCarta('${c.id}')`}, extra));
+}
+function cartaPorId(id){ return C[id] || S.proprias.find(p => p.id === id); }
+function textoHTML(id){
+  const t = T[id]; if(!t) return "";
+  return `<div class="fonte" onclick="this.classList.toggle('ver')"><div>${esc(t.traducao)}</div>
+    <div class="discreto peq" style="margin-top:6px">${esc(t.ref)}${t.st === "tr" ? " · conferido em tradução" : ""} · <span style="text-decoration:underline">${t.st === "tr" ? "texto usado" : "original"}</span></div>
+    <div class="orig">${esc(t.original)}</div></div>`;
+}
+function fichaCarta(id){
+  const c = cartaPorId(id); if(!c) return;
+  const ab = cartaAberta(c), k = S.feitas[c.id] || 0;
+  let corpo = "";
+  if(c.material) corpo += `<div class="ff-nota"><b>Material</b>${esc(c.material)}</div>`;
+  if(c.passos && c.passos.length) corpo += (c.passosIntro ? `<p>${esc(c.passosIntro)}:</p>` : "") + `<ol>${c.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`;
+  if(c.espelho) corpo += `<div class="ff-nota"><b>Espelho</b>${esc(c.espelho.ver)}:<br>${c.espelho.lista.map(x => "☐ " + esc(x)).join("<br>")}</div>`;
+  if(c.tempo) corpo += `<div class="ff-nota"><b>Mais tempo</b>${esc(c.tempo)}</div>`;
+  if(c.ponte) corpo += `<div class="ff-nota"><b>Ponte</b>${esc(c.ponte)}</div>`;
+  if(c.fonte) corpo += `<p class="discreto peq">Inspirado em: ${esc(c.fonte)}</p>`;
+  if(c.texto && T[c.texto]) corpo += `<p class="discreto peq">Texto: ${esc(T[c.texto].ref)}</p>`;
+  if(k) corpo += `<p class="peq" style="color:var(--ok)">Feita ${k}×${c.tipo === "prova" ? (S.provas[c.id] ? " · degrau seguinte aberto" : " · lista ainda incompleta") : ""}</p>`;
+  let botoes = "";
+  if(ab){
+    if(c.escada && ESC[c.escada].degraus && c.tipo !== "propria") botoes += `<button class="bt sec" onclick="escadaSemana('${c.escada}')">Escada da semana</button>`;
+    botoes += `<button class="bt" onclick="fFechar();abrirCarta('${c.id}')">${k ? "Fazer de novo" : "Fazer agora"}</button>`;
+  } else {
+    corpo = `<div class="ff-nota"><b>Degrau fechado</b>${c.degrau === 1 ? `Abre quando ${ALA.portaAbreCom} das 7 cartas da Porta estiverem feitas.` : `Abre com 2 cartas do degrau ${DADOS.degraus[c.degrau-2]} e a peça de prova.`}</div>` + corpo;
+    botoes += `<button class="bt sec" onclick="jaSei('${c.escada}',${c.degrau})">Já sei fazer</button>`;
+  }
+  fFicha({c:corDe(c), icone:icoDe(c), kicker:rotuloCarta(c), titulo:c.nome,
+    info:c.tipo === "carta" ? [{t:FR[c.frente], on:true}, {t:DADOS.degraus[c.degrau-1]}] : (c.tipo === "prova" ? [{t:"peça de prova", on:true}] : []),
+    corpo, botoes, classeFechar:"bt sec"});
+}
+function escadaSemana(e){ S.ajustes.semana = e; save(); fFechar(); render(); toast(`${ESC[e].nome} é a escada da semana.`); }
+function jaSei(e, n){
+  if(!confirm(`Abrir o degrau ${DADOS.degraus[n-1]} de ${ESC[e].nome} sem fazer os anteriores?`)) return;
+  for(let i = 1; i <= n; i++) if(!S.jaSei.includes(e + "/" + i)) S.jaSei.push(e + "/" + i);
+  save(); fFechar(); render(); toast(`Degrau ${DADOS.degraus[n-1]} aberto.`);
+}
+
+/* ================= NAVEGAÇÃO ================= */
+let ABA = "bancada";
+const ABAS = [["bancada","Bancada"],["galpao","Galpão"],["gaveta","Gaveta"],["estante","Estante"]];
+function topoHTML(){
+  return `<div class="f-cab"><h1>Galpão</h1><p>Ala do Desenho · ofícios e artes</p>
+    <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
+    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+}
+function aplicarAjustes(){
+  if(S.ajustes.tema === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = S.ajustes.tema;
+  document.body.classList.toggle("grande", S.ajustes.letra === "grande");
+}
+function render(){
+  aplicarAjustes(); soltarURLs();
+  $("#topo").innerHTML = topoHTML();
+  $("#main").innerHTML = ({bancada:telaBancada, galpao:telaGalpao, gaveta:telaGaveta, estante:telaEstante, ajustes:telaAjustes})[ABA]();
+  pintarFotos($("#main")); fNotiMarca();
+}
+function irAba(k){ ABA = k; render(); window.scrollTo(0, 0); }
+
+/* ================= BANCADA ================= */
+function telaBancada(){
+  const sg = sugestao(), c = cartaPorId(sg.id), lem = lembretes();
+  let h = `<div class="f-dia"><h2>Hoje</h2><span>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span></div>`;
+  h += `<div class="cartao"><div class="etq">${esc(sg.rot)}</div><div class="hoje-grade">${cartaHTML(c)}
+    <div><p style="margin:0 0 6px"><b>${esc(c.nome)}</b></p><p class="discreto peq mat">${esc(c.material || "")}</p>
+      <div class="durs" role="group" aria-label="Duração">${[10,20,40].map(d => `<button class="chip ${S.ajustes.dur === d ? "on" : ""}" onclick="S.ajustes.dur=${d};save();render()">${d} min</button>`).join("")}</div>
+      <button class="bt grande" onclick="abrirCarta('${c.id}')">Começar</button>
+      <button class="lnk" onclick="irAba('galpao')">escolher outra</button></div></div></div>`;
+  for(const l of lem){
+    const lc = cartaPorId(l.carta);
+    h += `<div class="cartao lembrete"><div class="etq">De ontem</div><p style="margin:0 0 8px">${esc(l.txt)}</p>
+      ${l.motivo === "voltar" ? `<button class="bt" onclick="abrirCarta('${l.carta}')">Retomar ${esc(lc ? lc.nome : "")}</button>` : `<button class="bt" onclick="lembreteFeito('${l.id}')">Feito</button>`}
+      <button class="lnk" onclick="lembreteTirar('${l.id}')">tirar</button></div>`;
+  }
+  h += `<p><button class="emperrei" onclick="emperrei()">✎ Emperrei</button></p>`;
+  if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. As escadas abrem com ${ALA.portaAbreCom}.</p>`;
+  h += `<p class="contador">${S.total} ${S.total === 1 ? "folha" : "folhas"} na Gaveta</p>`;
+  return h;
+}
+function lembreteTirar(id){ S.amanha = S.amanha.filter(l => l.id !== id); save(); render(); }
+function lembreteFeito(id){
+  const l = S.amanha.find(x => x.id === id); if(!l) return;
+  S.folhas.unshift({id:novoId(), data:new Date().toISOString(), carta:l.carta, dur:null, nota:"De lembrança, no dia seguinte.", foto:false});
+  S.total++; lembreteTirar(id); toast("Feito. Guardado na Gaveta.");
+}
+
+/* ================= GALPÃO (mapa) ================= */
+function telaGalpao(){
+  let h = `<div class="alas">${DADOS.alas.map(a => a.acesa ? `<div class="ala"><b>${esc(a.nome)}</b><small class="discreto">ala acesa</small></div>`
+    : `<div class="ala fechada"><b>${esc(a.nome)}</b><small>ainda fechada</small></div>`).join("")}</div>`;
+  if(T[DADOS.textoPorta]) h += `<p class="discreto peq">As artes mecânicas, escreveu Hugo de São Vítor, tratam da obra do artífice, que toma a forma emprestada da natureza. <button class="lnk peq" onclick="irAba('estante')">ler na Estante</button></p>`;
+  h += `<h2 class="sub">Porta · Primeiras folhas <span class="discreto peq" style="font-family:inherit;font-weight:400">${portaFeitas()} de 7</span></h2>
+    <div class="f-mao mini">${ALA.porta.map(id => cartaHTML(C[id])).join("")}</div>`;
+  h += `<h2 class="sub">Escadas</h2>`;
+  for(const es of ALA.escadas){
+    if(!es.degraus){ h += `<div class="preparo"><b>${esc(es.nome)}</b><span class="peq">em preparação</span></div>`; continue; }
+    const n = es.degraus.reduce((a, d) => a + FRENTES.filter(f => S.feitas[d.cartas[f]]).length + (S.provas[d.prova] ? 1 : 0), 0);
+    h += `<div class="escada"><h3><span>${esc(es.nome)}${S.ajustes.semana === es.id ? ' <small>· escada da semana</small>' : ""}</span><small>${n} de 20</small></h3>
+      <div class="grade"><span></span>${FRENTES.map(f => `<span class="cab"><span class="cl">${esc(FR[f])}</span><span class="cc">${esc(FR[f].length > 10 ? FR[f].slice(0, 7) + "." : FR[f])}</span></span>`).join("")}<span class="cab">Prova</span>
+      ${es.degraus.map(d => { const ab = aberto(es.id, d.n);
+        return `<span class="deg">${d.n}<small>${esc(DADOS.degraus[d.n-1])}</small></span>` +
+          [...FRENTES.map(f => d.cartas[f]), d.prova].map(id => { const c = C[id], feita = c.tipo === "prova" ? S.provas[id] : S.feitas[id];
+            return `<button class="cel${c.tipo === "prova" ? " prova" : ""}${feita ? " feita" : ""}${ab ? "" : " fechada hach"}" onclick="fichaCarta('${id}')" aria-label="${esc(c.nome)}${feita ? " (feita)" : ""}${ab ? "" : " (fechada)"}">${esc(c.nome)}</button>`; }).join(""); }).join("")}
+      </div>`;
+    const pr = S.proprias.filter(p => p.escada === es.id);
+    if(pr.length) h += `<div class="etq" style="margin-top:12px">Cartas suas</div><div class="f-mao mini">${pr.map(p => cartaHTML(p)).join("")}</div>`;
+    h += `</div>`;
+  }
+  h += `<p class="discreto peq">Cada degrau abre com 2 cartas do degrau anterior (em qualquer frente) e a peça de prova, ou com "já sei fazer".</p>`;
+  return h;
+}
+
+/* ================= GAVETA ================= */
+let FILTRO = "todas";
+function telaGaveta(){
+  const fs = S.folhas.filter(f => { const c = cartaPorId(f.carta);
+    if(FILTRO === "todas") return true; if(FILTRO === "provas") return c && c.tipo === "prova"; if(FILTRO === "porta") return c && c.tipo === "porta";
+    if(FILTRO === "fotos") return f.foto; return c && c.frente === FILTRO; });
+  let h = `<div class="f-dia"><h2>Gaveta</h2><span>${S.total} ${S.total === 1 ? "folha" : "folhas"}</span></div>
+    <div class="chips">${[["todas","Todas"],["porta","Porta"],["C","Clássica"],["E","Expressiva"],["X","Experimental"],["provas","Provas"],["fotos","Com foto"]]
+      .map(([k, n]) => `<button class="chip ${FILTRO === k ? "on" : ""}" onclick="FILTRO='${k}';render()">${n}</button>`).join("")}</div>`;
+  if(!S.folhas.length) h += `<div class="cartao"><p style="margin:0">Cada carta feita vira uma folha aqui, com data, nota e foto, se você quiser. Folha feia também se guarda.</p></div>`;
+  else if(!fs.length) h += `<p class="discreto">Nenhuma folha com esse filtro.</p>`;
+  h += `<div class="gav">${fs.map(f => { const c = cartaPorId(f.carta);
+    return `<button class="folha${f.foto ? "" : " hach"}" onclick="fichaFolha('${f.id}')">${f.foto ? `<img data-foto="${f.id}" alt="">` : ""}<span>${esc(c ? c.nome : f.carta)}<small>${dataBr(f.data)}${f.parou ? " · parei aqui" : ""}</small></span></button>`; }).join("")}</div>`;
+  if(S.regras.length) h += `<h2 class="sub">Regras minhas</h2>${S.regras.map(r => `<div class="cartao"><p style="margin:0">${esc(r.texto)}</p><p class="discreto peq" style="margin:4px 0 0">${dataBr(r.data)}${r.virouCarta ? " · virou carta" : ""}</p></div>`).join("")}`;
+  if(S.passados.length) h += `<h2 class="sub">Passado adiante</h2>${S.passados.map(p => `<div class="cartao"><p style="margin:0">${esc(p.oque)}</p><p class="discreto peq" style="margin:4px 0 0">a ${esc(p.quem || "…")} · ${dataBr(p.data)}</p></div>`).join("")}`;
+  return h;
+}
+function fichaFolha(id, comparar){
+  const f = S.folhas.find(x => x.id === id); if(!f) return;
+  const c = cartaPorId(f.carta), outras = S.folhas.filter(x => x.carta === f.carta && x.id !== f.id);
+  const quadro = x => x.foto ? `<img class="foto-g" data-foto="${x.id}" alt="">` : '<div class="cartao hach" style="aspect-ratio:3/4"></div>';
+  let corpo = "";
+  if(comparar){
+    const g = S.folhas.find(x => x.id === comparar);
+    corpo += `<div class="compara"><div>${quadro(f)}<p class="peq discreto">${dataBr(f.data)}</p></div><div>${quadro(g)}<p class="peq discreto">${dataBr(g.data)}</p></div></div>`;
+  } else if(f.foto) corpo += `<img class="foto-g" data-foto="${f.id}" alt="Foto da folha">`;
+  corpo += `<p class="discreto peq">${dataBr(f.data)}${f.dur ? " · " + f.dur + " min" : ""}${f.parou ? " · parei aqui" : ""}</p>`;
+  if(f.nota) corpo += `<div class="ff-nota"><b>Nota</b>${esc(f.nota)}</div>`;
+  if(f.olhar) corpo += `<div class="ff-nota"><b>${esc(c && c.olhar ? c.olhar : "Olhar")}</b>${esc(f.olhar)}</div>`;
+  if(f.lista && c && c.espelho) corpo += `<div class="ff-nota"><b>Espelho</b>${c.espelho.lista.map((x, i) => (f.lista[i] ? "☑ " : "☐ ") + esc(x)).join("<br>")}</div>`;
+  if(f.entregue) corpo += `<div class="ff-nota"><b>Entregue a</b>${esc(f.entregue)}</div>`;
+  if(!comparar && outras.length) corpo += `<div class="etq" style="margin-top:10px">Comparar com</div><div class="chips">${outras.slice(0, 8).map(o => `<button class="chip" onclick="fichaFolha('${f.id}','${o.id}')">${dataBr(o.data)}</button>`).join("")}</div>`;
+  fFicha({c:c ? corDe(c) : "var(--e-tr)", icone:c ? icoDe(c) : ICO.traco, kicker:c ? rotuloCarta(c) : "", titulo:c ? c.nome : "Folha", corpo, classeFechar:"bt sec",
+    botoes:`<button class="lnk" onclick="apagarFolha('${f.id}')">apagar</button>${c && cartaAberta(c) ? `<button class="bt sec" onclick="fFechar();abrirCarta('${c.id}')">Refazer</button>` : ""}`});
+  pintarFotos(document.getElementById("f-ficha"));
+}
+async function apagarFolha(id){
+  if(!confirm("Apagar esta folha da Gaveta? O contador de folhas não diminui.")) return;
+  const f = S.folhas.find(x => x.id === id);
+  S.folhas = S.folhas.filter(x => x.id !== id); save();
+  if(f && f.foto) try{ await fotoDel(id); }catch(e){}
+  fFechar(); render(); toast("Folha apagada.");
+}
+
+/* ================= ESTANTE ================= */
+function telaEstante(){
+  const usos = id => DADOS.cartas.filter(c => c.texto === id || c.fim === id).map(c => c.nome);
+  return `<div class="f-dia"><h2>Estante</h2><span>${DADOS.textos.length} textos</span></div>
+    <p class="discreto peq">Tradução própria. Toque num texto para ver o original. Textos ainda não conferidos não entram.</p>
+    ${DADOS.textos.map(t => { const u = usos(t.id);
+      return `<div class="cartao texto" onclick="this.classList.toggle('ver')"><div class="etq">${esc(t.ref)}</div><p style="margin:0">${esc(t.traducao)}</p>
+        <p class="orig">${esc(t.original)} <span class="peq">(${esc(t.lingua)})</span></p>
+        <p class="discreto peq" style="margin:6px 0 0">${t.st === "tr" ? "Conferido em tradução · " : ""}${u.length ? "Nas cartas: " + esc(u.join(", ")) : (t.id === DADOS.textoPorta ? "Na porta do Galpão" : "")}</p></div>`; }).join("")}`;
+}
+
+/* ================= AJUSTES ================= */
+let INSTALAR = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALAR = e; });
+function telaAjustes(){
+  const a = S.ajustes, comTr = ALA.escadas.filter(e => e.degraus);
+  const ch = (chave, ops) => `<div class="chips">${ops.map(([k, n]) => `<button class="chip ${a[chave] === k ? "on" : ""}" onclick="S.ajustes.${chave}=${typeof k === "number" ? k : `'${k}'`};save();render()">${n}</button>`).join("")}</div>`;
+  const ck = (chave, txt) => `<label class="marca"><input type="checkbox" ${a[chave] ? "checked" : ""} onchange="S.ajustes.${chave}=this.checked;save()"> ${txt}</label>`;
+  return `<h1 class="tit">Ajustes</h1>
+   <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub" style="margin:2px 0 0">${fNotiResumo()}</p></div>
+   <div class="cartao" style="cursor:pointer" onclick="comoUsar()"><div class="etq">Como usar</div><b>O Galpão em poucas linhas ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="percurso()"><div class="etq">Seu percurso</div><b>${S.total} ${S.total === 1 ? "folha" : "folhas"} · Porta ${portaFeitas()} de 7 ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="instalar()"><div class="etq">Instalar</div><b>Pôr o Galpão na tela inicial ›</b><p class="discreto peq" style="margin:2px 0 0">Funciona sem internet. No iPhone, instalar protege as folhas e as fotos.</p></div>
+   <div class="cartao">
+    <label>Duração padrão</label>${ch("dur", [[10,"10 min"],[20,"20 min"],[40,"40 min"]])}
+    ${ck("som", "Sinais sonoros nas rodadas e na memória")}
+    ${ck("voz", "Voz do celular dizendo cada rodada")}
+    ${ck("acesa", "Tela acesa durante as cartas")}
+    <label>Escada da semana</label><select onchange="S.ajustes.semana=this.value||null;save()"><option value="">nenhuma</option>${comTr.map(e => `<option value="${e.id}" ${a.semana === e.id ? "selected" : ""}>${esc(e.nome)}</option>`).join("")}</select>
+    <label>Letra</label>${ch("letra", [["normal","Normal"],["grande","Grande"]])}
+    <label>Aparência</label>${ch("tema", [["auto","Automática"],["light","Clara"],["dark","Escura"]])}
+   </div>
+   <div class="cartao"><div class="etq">Guardar uma cópia</div>
+    <p class="discreto peq" style="margin:0 0 6px">${S.exportado ? "Última cópia: " + dataBr(S.exportado) + "." : "Nenhuma cópia feita ainda."} Tudo fica só neste aparelho.</p>
+    <button class="bt sec" onclick="exportar(false)">Exportar dados</button><button class="bt sec" onclick="exportar(true)">Exportar com fotos</button>
+    <button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+    <div style="margin-top:12px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
+   <div class="cartao" style="cursor:pointer" onclick="irAba('estante')"><div class="etq">Sobre as fontes</div><p class="peq" style="margin:0">Os textos da Estante são trechos curtos em domínio público, com tradução própria. Autores ainda protegidos entram só como ideia, em paráfrase, marcados como "inspirado em". ›</p></div>
+   <p class="discreto peq">Galpão · versão de teste (etapa 1: Porta, Emperrei e escada do Traço).</p>`;
+}
+function comoUsar(){
+  fFicha({c:"var(--e-tr)", icone:ICO.porta, kicker:"Como usar", titulo:"O Galpão", classeFechar:"bt sec", corpo:
+    `<p>Um galpão de ofícios e artes, aberto aos poucos. A primeira ala é o Desenho.</p>
+     <p><b>O trabalho é no papel.</b> O celular diz o que fazer, marca o tempo com sinais sonoros e guarda a folha. Pode deixar o celular deitado na mesa.</p>
+     <p><b>Bancada:</b> a carta de hoje, em 10, 20 ou 40 minutos. <b>Galpão:</b> a Porta e as escadas. <b>Gaveta:</b> as suas folhas. <b>Estante:</b> os textos.</p>
+     <p><b>Escadas</b> têm 5 degraus (Ver, Repetir, Firmar, Variar, Inventar) e 3 frentes (Clássica, Expressiva, Experimental). Um degrau abre com 2 cartas do anterior e a peça de prova, que você mesmo confere numa lista, sem nota. Ou com "já sei fazer".</p>
+     <p><b>Emperrei:</b> para quando o desenho não sai. Cinco saídas curtas.</p>
+     <p>Sem pontos, sem medalhas, sem sequência de dias para perder. O contador de folhas só soma. Nada sai do aparelho.</p>`});
+}
+function percurso(){
+  const deg = [1,2,3,4,5].filter(n => aberto("TR", n)).length;
+  fFicha({c:"var(--e-tr)", icone:ICO.traco, kicker:"Seu percurso", titulo:`${S.total} ${S.total === 1 ? "folha" : "folhas"}`, classeFechar:"bt sec", corpo:
+    `<p>Porta: ${portaFeitas()} de 7.<br>Traço: ${deg} de 5 degraus abertos.<br>Cartas diferentes feitas: ${Object.keys(S.feitas).length}.<br>Peças de prova completas: ${Object.keys(S.provas).length}.<br>Regras suas: ${S.regras.length}. Passado adiante: ${S.passados.length}.</p>
+     <p class="discreto peq">${S.exportado ? "Última cópia exportada em " + dataBr(S.exportado) + "." : "Você ainda não exportou uma cópia. Vale fazer de vez em quando (Ajustes)."}</p>`});
+}
+function instalar(){
+  if(INSTALAR){ INSTALAR.prompt(); INSTALAR = null; return; }
+  fFicha({c:"var(--e-tr)", icone:ICO.porta, kicker:"Instalar", titulo:"Na tela inicial", classeFechar:"bt sec", corpo:
+    `<p><b>Android (Chrome):</b> menu ⋮ → <i>Instalar app</i> ou <i>Adicionar à tela inicial</i>.</p>
+     <p><b>iPhone (Safari):</b> botão Compartilhar → <i>Adicionar à Tela de Início</i>.</p>
+     <p class="discreto peq">No iPhone, o Safari pode apagar os dados de um site que fica dias sem uso. Instalado, o Galpão fica protegido. Exporte uma cópia de vez em quando.</p>`});
+}
+async function exportar(comFotos){
+  const pacote = {app:"galpao", v:1, data:new Date().toISOString(), dados:S};
+  if(comFotos){
+    const com = S.folhas.filter(f => f.foto); let tam = 0; pacote.fotos = {};
+    for(const f of com){ try{ const b = await fotoGet(f.id); if(b){ tam += b.size; pacote.fotos[f.id] = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); }); } }catch(e){} }
+    if(!confirm(`${com.length} ${com.length === 1 ? "foto" : "fotos"}, cerca de ${Math.max(1, Math.round(tam * 1.37 / 1048576))} MB. Exportar?`)) return;
+  }
+  S.exportado = hoje(); save();
+  baixar(`galpao-${hoje()}${comFotos ? "-com-fotos" : ""}.json`, JSON.stringify(pacote));
+  render();
+}
+function importar(inp){
+  const f = inp.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = async () => {
+    let o; try{ o = JSON.parse(r.result); }catch(e){ toast("Arquivo inválido."); return; }
+    const d = o && o.app === "galpao" ? o.dados : null; if(!d){ toast("Este arquivo não é do Galpão."); return; }
+    if(!confirm("Juntar as folhas e o percurso do arquivo com os deste aparelho?")) return;
+    const ids = new Set(S.folhas.map(x => x.id));
+    S.folhas = S.folhas.concat((d.folhas || []).filter(x => !ids.has(x.id))).sort((a, b) => b.data.localeCompare(a.data));
+    for(const [k, v] of Object.entries(d.feitas || {})) S.feitas[k] = Math.max(S.feitas[k] || 0, v);
+    Object.assign(S.provas, d.provas || {});
+    S.jaSei = [...new Set(S.jaSei.concat(d.jaSei || []))];
+    const junta = (a, b, k) => a.concat((b || []).filter(x => !a.some(y => y[k] === x[k])));
+    S.regras = junta(S.regras, d.regras, "texto"); S.proprias = junta(S.proprias, d.proprias, "id"); S.passados = junta(S.passados, d.passados, "oque");
+    S.total = Math.max(S.total, d.total || 0, S.folhas.length); S.boas = true;
+    let n = 0; for(const [id, url] of Object.entries(o.fotos || {})){ try{ await fotoPut(id, await (await fetch(url)).blob()); n++; }catch(e){} }
+    save(); render(); toast(`Importado.${n ? " " + n + (n === 1 ? " foto." : " fotos.") : ""}`);
+  };
+  r.readAsText(f); inp.value = "";
+}
+async function apagarTudo(){
+  if(!(confirm("Apagar todas as folhas, fotos e o percurso do Galpão neste aparelho?") && confirm("Isso não pode ser desfeito. Apagar?"))) return;
+  S = VAZIO(); save();
+  try{ await fotoOp("readwrite", st => st.clear()); }catch(e){}
+  render();
+}
+
+/* ================= CARTA EM TELA CHEIA ================= */
+let F = null, PILHA = [];
+function mostrarFlow(on){ $("#flow").classList.toggle("on", on); document.body.style.overflow = on ? "hidden" : ""; }
+function abrirCarta(id){
+  const c = cartaPorId(id); if(!c) return;
+  if(!cartaAberta(c)){ fichaCarta(id); return; }
+  PILHA = [];
+  F = {c, dur:S.ajustes.dur, telas:montarTelas(c), i:0, d:{lista:[], mem:{}}};
+  mostrarFlow(true); acender(); desenharFlow();
+}
+function montarTelas(c){
+  const t = [{t:"material"}];
+  if(c.memoria){ t.push({t:"memintro"}); c.memoria.forEach((s, j) => t.push({t:"mem", s, j})); t.push({t:"comparar"}); }
+  else (c.passos || []).forEach((p, i) => { t.push({t:"passo", i}); if(c.regra && i === 2) t.push({t:"regra"}); });
+  if(c.rodadas) t.push({t:"rodadas"});
+  if(c.lento) t.push({t:"lento"});
+  if(c.contador) t.push({t:"contador"});
+  if(c.espelho) t.push({t:"espelho"});
+  if(c.adiante) t.push({t:"adiante"});
+  if(c.entregue) t.push({t:"entregue"});
+  if(c.olhar) t.push({t:"olhar"});
+  t.push({t:"guardar"});
+  return t;
+}
+function fecharFlow(){
+  pararRun();
+  if(PILHA.length){ F = PILHA.pop(); desenharFlow(); return; }
+  apagar(); mostrarFlow(false); F = null; render();
+}
+function sairFlow(){
+  if(F && !F.emp && F.i > 0 && F.telas[F.i].t !== "fim" && !confirm("Sair desta carta? O que foi feito nela não será guardado.")) return;
+  if(F && F.emp){ fecharFlow(); return; }
+  PILHA = []; fecharFlow();
+}
+function ir(delta){ pararRun(); F.i = Math.max(0, Math.min(F.telas.length - 1, F.i + delta)); desenharFlow(); }
+function chaveDur(obj){ const ks = Object.keys(obj).map(Number).sort((a, b) => a - b); return String(ks.filter(k => k <= F.dur).pop() || ks[0]); }
+function desenharFlow(){
+  const c = F.c, tela = F.telas[F.i], n = F.telas.length;
+  let corpo = "", pe = "";
+  const kick = `<div class="kicker">${esc(F.emp ? "Emperrei" : rotuloCarta(c))}</div>`;
+  const seguir = (txt = "Seguir") => `<button class="bt" onclick="ir(1)">${txt}</button>`;
+  const voltar = F.i > 0 && tela.t !== "fim" ? `<button class="bt sec" onclick="ir(-1)">Voltar</button>` : "<span></span>";
+  switch(tela.t){
+    case "material": {
+      const temDur = !F.emp && ((c.rodadas && Object.keys(c.rodadas).length > 1) || (c.lento && Object.keys(c.lento).length > 1) || c.tempo);
+      corpo = `${kick}<h1 class="tit">${esc(c.nome)}</h1>
+        ${c.material ? `<div class="cartao"><div class="etq">Material</div>${esc(c.material)}</div>` : ""}
+        ${temDur ? `<div class="etq">Duração</div><div class="durs">${[10,20,40].map(d => `<button class="chip ${F.dur === d ? "on" : ""}" onclick="F.dur=${d};desenharFlow()">${d} min</button>`).join("")}</div>
+          ${F.dur > 10 && c.tempo ? `<p class="discreto">${esc(c.tempo)}</p>` : ""}` : ""}
+        ${c.tipo === "prova" ? `<p class="discreto">Peça de prova. No fim, você mesmo confere a folha numa lista. Com tudo marcado, o degrau seguinte abre.</p>` : ""}`;
+      pe = `<span></span>${seguir(c.material ? "Tenho tudo" : "Começar")}`; break; }
+    case "passo": {
+      const i = tela.i, tot = c.passos.length, tm = c.timers && c.timers[String(i + 1)];
+      corpo = `${kick}${i === 0 && c.passosIntro ? `<p class="discreto">${esc(c.passosIntro)}:</p>` : ""}
+        <div class="fl-pos">passo ${i + 1} de ${tot}</div><p class="passo">${esc(c.passos[i])}</p>
+        ${tm ? `<div class="run"><div class="run-num" id="runNum">${fmt(tm)}</div><div class="run-bts" id="runBts"><button class="bt" onclick="rodar([[${tm},'']],{quiet:true,timer:true})">Contar ${minTxt(tm)}</button></div></div>` : ""}
+        ${S.ajustes.voz && S.ajustes.som ? `<button class="lnk peq" onclick="falar(F.c.passos[${i}])">ouvir este passo</button>` : ""}`;
+      pe = `${voltar}${seguir("Feito")}`; break; }
+    case "regra":
+      corpo = `${kick}<h1 class="tit">Minha regra</h1><p class="discreto">Uma frase só. Ela vai para a Gaveta.</p>
+        <textarea id="regra" placeholder="só linhas retas">${esc(F.d.regra || "")}</textarea>
+        <label class="marca"><input type="checkbox" ${F.d.virar ? "checked" : ""} onchange="F.d.virar=this.checked"> Virar carta minha na escada</label>`;
+      pe = `${voltar}<button class="bt" onclick="F.d.regra=$('#regra').value.trim();ir(1)">Seguir</button>`; break;
+    case "rodadas": case "lento": {
+      const fases = tela.t === "rodadas" ? c.rodadas[chaveDur(c.rodadas)] : c.lento[chaveDur(c.lento)].map((s, k, a) => [s, a.length > 1 ? `Contorno lento ${k + 1} de ${a.length}` : "Contorno lento"]);
+      const tot = fases.reduce((a, f) => a + f[0], 0);
+      corpo = `${kick}<h1 class="tit">${tela.t === "lento" ? "Contorno lento" : (fases.length > 1 ? fases.length + " rodadas" : "Cronômetro")}</h1>
+        <p class="discreto">${minTxt(tot)} ao todo. ${tela.t === "lento" ? "Um sinal suave só no fim. Não olhe a tela." : "Um sinal marca o começo; dois toques, o fim de cada rodada. Não precisa olhar a tela."}</p>
+        <div class="run"><div class="run-rot" id="runRot">${esc(fases[0][1] || "")}</div><div class="run-num" id="runNum">${fmt(fases[0][0])}</div>
+        <div class="run-sub" id="runSub">${fases.length > 1 ? "rodada 1 de " + fases.length : ""}</div>
+        <div class="run-bts" id="runBts"><button class="bt" onclick="rodar(FASES,{quiet:${tela.t === "lento"}})">Começar</button></div></div>`;
+      FASES = fases;
+      pe = `${voltar}${seguir(F.emp ? "Pronto" : "Seguir")}`; break; }
+    case "memintro":
+      corpo = `${kick}<h1 class="tit">${esc(c.nome)}</h1><ol>${c.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
+        <p class="discreto">O app conta o tempo de olhar e avisa com um sinal a hora de esconder o modelo.</p>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "mem": {
+      const st = F.d.mem[tela.j] || "pronto";
+      corpo = `${kick}<div class="fl-pos">${tela.j + 1}ª vez · olhar ${minTxt(tela.s)}</div>` + (st === "desenhar" || st === "feito"
+        ? `<div class="run"><div class="run-rot">Esconda o modelo.</div><div class="run-num" style="font-size:min(11vw,52px)">Desenhe de lembrança</div><div class="run-sub">sem olhar de novo</div>
+            <div class="run-bts">${st === "feito" ? `<p style="margin:10px 0 0">Pronto.</p>` : `<button class="bt" onclick="F.d.mem[${tela.j}]='feito';desenharFlow()">Pronto</button>`}</div></div>`
+        : `<div class="run olhar"><div class="run-rot" id="runRot">Olhe o modelo, sem desenhar. Percorra o contorno com os olhos.</div><div class="run-num" id="runNum">${fmt(tela.s)}</div>
+            <div class="run-bts" id="runBts"><button class="bt" onclick="olharMem(${tela.j},${tela.s})">Começar a olhar</button></div></div>`);
+      pe = `${voltar}${seguir()}`; break; }
+    case "comparar":
+      corpo = `${kick}<h1 class="tit">Comparar</h1><p class="passo">Destape o modelo e ponha as folhas ao lado dele. O que a lembrança guardou, e o que ela perdeu ou inventou?</p>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "contador": {
+      const k = F.d.cont || 0;
+      corpo = `${kick}<h1 class="tit cont">${k} de ${c.contador}</h1><p class="discreto">Toque a cada 10 linhas.</p>
+        <button class="toque cont" onclick="contar(10)">${k >= c.contador ? "Cem." : "+10"}</button>
+        ${k ? `<button class="lnk" onclick="contar(-10)">desfazer</button>` : ""}`;
+      pe = `${voltar}${seguir()}`; break; }
+    case "espelho":
+      corpo = `${kick}<h1 class="tit">Espelho</h1><p class="passo">${esc(c.espelho.ver.charAt(0).toUpperCase() + c.espelho.ver.slice(1))}.</p>
+        ${c.espelho.lista.map((x, i) => `<label class="marca"><input type="checkbox" ${F.d.lista[i] ? "checked" : ""} onchange="F.d.lista[${i}]=this.checked"> ${esc(x)}</label>`).join("")}
+        <p class="discreto peq">Ninguém mais vê esta lista. Marque só o que está na folha.</p>`;
+      pe = `${voltar}${seguir()}`; break;
+    case "adiante":
+      corpo = `${kick}<h1 class="tit">Passar adiante</h1><label>O que ensinei</label><input type="text" id="aoque" value="${esc(F.d.aoque || "")}" placeholder="de ponto a ponto">
+        <label>A quem (só as iniciais)</label><input type="text" id="aquem" value="${esc(F.d.aquem || "")}" placeholder="M. S." maxlength="12">
+        <p class="discreto peq">Fica só aqui. Ninguém é avisado.</p>`;
+      pe = `${voltar}<button class="bt" onclick="F.d.aoque=$('#aoque').value.trim();F.d.aquem=$('#aquem').value.trim();ir(1)">Seguir</button>`; break;
+    case "entregue":
+      corpo = `${kick}<h1 class="tit">Para quem</h1><label>Entregue a (só as iniciais)</label><input type="text" id="entr" value="${esc(F.d.entregue || "")}" placeholder="M. S." maxlength="12">
+        <p class="discreto">Entregue em mão. Não poste.</p>`;
+      pe = `${voltar}<button class="bt" onclick="F.d.entregue=$('#entr').value.trim();ir(1)">Seguir</button>`; break;
+    case "olhar":
+      corpo = `${kick}<h1 class="tit">Olhar</h1><p class="passo">${esc(c.olhar)}</p><textarea id="olhar" placeholder="uma frase basta (opcional)">${esc(F.d.olhar || "")}</textarea>`;
+      pe = `${voltar}<button class="bt" onclick="F.d.olhar=$('#olhar').value.trim();ir(1)">Seguir</button>`; break;
+    case "guardar":
+      corpo = `${kick}<h1 class="tit">Guardar na Gaveta</h1>
+        <label for="nota">Nota (opcional)</label><textarea id="nota" placeholder="o que você notou">${esc(F.d.nota || "")}</textarea>
+        <label>Foto da folha (opcional)</label>
+        <input type="file" id="foto" accept="image/*" capture="environment" style="display:none" onchange="escolherFoto(this)">
+        <button class="bt sec" onclick="$('#foto').click()">${F.d.foto ? "Trocar a foto" : "Fotografar a folha"}</button>
+        ${F.d.fotoUrl ? `<img class="foto-prev" src="${F.d.fotoUrl}" alt="Foto escolhida"><button class="lnk" onclick="F.d.foto=null;F.d.fotoUrl=null;desenharFlow()">tirar a foto</button>` : ""}
+        <p class="discreto peq">A foto fica só neste aparelho.</p>`;
+      pe = `${voltar}<button class="bt" onclick="guardar()">Guardar</button>`; break;
+    case "fim":
+      corpo = tela.html; pe = `<span></span><button class="bt" onclick="${F.emp ? "fecharFlow()" : "PILHA=[];fecharFlow()"}">${F.emp && PILHA.length ? "Voltar à carta" : "Voltar"}</button>`; break;
+  }
+  $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">← sair</button>
+      ${tela.t !== "fim" && !F.emp ? `<button class="emperrei peq" onclick="emperrei()">✎ Emperrei</button>` : ""}</div>
+    <div class="fl-corpo">${corpo}</div><div class="fl-pe">${pe}</div>`;
+  $("#flow").scrollTop = 0;
+}
+let FASES = [];
+function contar(d){ const max = F.c.contador; F.d.cont = Math.max(0, Math.min(max, (F.d.cont || 0) + d)); if(d > 0 && F.d.cont >= max) sinalFim(); desenharFlow(); }
+async function escolherFoto(inp){
+  const f = inp.files[0]; if(!f) return;
+  try{ const n = $("#nota"); if(n) F.d.nota = n.value; F.d.foto = await reduzir(f); if(F.d.fotoUrl) URL.revokeObjectURL(F.d.fotoUrl); F.d.fotoUrl = URL.createObjectURL(F.d.foto); desenharFlow(); }
+  catch(e){ toast("Não deu para usar essa foto."); }
+}
+async function guardar(){
+  const c = F.c, nota = $("#nota").value.trim();
+  const completa = c.espelho ? c.espelho.lista.every((x, i) => F.d.lista[i]) : true;
+  const fo = {id:novoId(), data:new Date().toISOString(), carta:c.id, dur:F.dur, nota, foto:false};
+  if(F.d.olhar) fo.olhar = F.d.olhar;
+  if(c.espelho){ fo.lista = c.espelho.lista.map((x, i) => !!F.d.lista[i]); fo.completa = completa; }
+  if(F.d.entregue) fo.entregue = F.d.entregue;
+  if(F.d.foto){ try{ await fotoPut(fo.id, F.d.foto); fo.foto = true; }catch(e){ toast("A foto não coube neste aparelho. A folha foi guardada sem ela."); } }
+  if(F.d.fotoUrl) URL.revokeObjectURL(F.d.fotoUrl);
+  const nAb = () => c.escada && ESC[c.escada].degraus ? [1,2,3,4,5].filter(n => aberto(c.escada, n)).length : 0;
+  const antes = nAb(), portaAntes = portaOk();
+  S.folhas.unshift(fo); S.total++;
+  S.feitas[c.id] = (S.feitas[c.id] || 0) + 1;
+  if(c.tipo === "prova" && completa) S.provas[c.id] = true;
+  if(c.escada){ S.ultima = c.escada; if(c.frente) S.ultFrente = c.frente; }
+  S.amanha = S.amanha.filter(l => !(l.motivo === "voltar" && l.carta === c.id));
+  if(c.amanha) S.amanha.push({id:novoId(), carta:c.id, motivo:"memoria", txt:c.amanha, desde:hoje()});
+  if(F.d.regra){ const r = {texto:F.d.regra, data:hoje()};
+    if(F.d.virar){ const p = {id:"P-" + novoId(), tipo:"propria", escada:c.escada, nome:F.d.regra.length > 40 ? F.d.regra.slice(0, 38) + "…" : F.d.regra,
+      material:c.material, passos:["Siga a regra: " + F.d.regra, "Faça por 10 minutos, sem parar para corrigir."], timers:{"2":600}, olhar:"A regra te obrigou a ver alguma coisa nova?"};
+      S.proprias.push(p); r.virouCarta = p.id; }
+    S.regras.unshift(r); }
+  if(F.d.aoque || F.d.aquem) S.passados.unshift({oque:F.d.aoque || c.nome, quem:F.d.aquem, data:hoje()});
+  save();
+  const depois = nAb();
+  let html = `<h1 class="tit" style="margin-top:30px">Feito.</h1><p class="passo" style="margin-top:0">Guardado na Gaveta.</p>`;
+  if(c.tipo === "prova") html += completa ? (depois > antes ? `<p><b>Degrau ${esc(DADOS.degraus[depois-1])} aberto.</b></p>` : `<p>Peça de prova completa.</p>`) : `<p class="discreto">A lista ficou incompleta. Pode refazer quando quiser.</p>`;
+  if(!portaAntes && portaOk()) html += `<p><b>As escadas estão abertas.</b> O degrau Ver do Traço espera por você no Galpão.</p>`;
+  if(c.id === "TR-5P" && completa) html += `<p>${esc(c.fecha || "Escada do Traço percorrida. As folhas estão na Gaveta.")}</p>`;
+  if(c.amanha) html += `<p class="discreto">Amanhã a Bancada lembra: ${esc(c.amanha)}</p>`;
+  if(c.texto) html += textoHTML(c.texto);
+  if(c.fim) html += `<p class="discreto">Antes de dormir, refaça de cabeça o desenho de hoje.</p>${textoHTML(c.fim)}`;
+  F.telas.push({t:"fim", html}); F.i = F.telas.length - 1; pararRun(); desenharFlow();
+}
+
+/* ---------- cronômetro de rodadas (sinais sonoros, tela acesa) ---------- */
+let RUN = null;
+function rodar(fases, op = {}){
+  ac(); acender(); pararRun();
+  RUN = {fases, op, i:-1, fim:0, resto:null, timer:null};
+  proxFase();
+  RUN.timer = setInterval(tick, 200);
+  botoesRun();
+}
+function botoesRun(){
+  const b = $("#runBts"); if(!b || !RUN) return;
+  b.innerHTML = RUN.resto != null ? `<button class="bt" onclick="continuarRun()">Continuar</button><button class="bt sec" onclick="pararRun(true)">Parar</button>`
+    : `<button class="bt sec" onclick="pausarRun()">Pausar</button>${RUN.fases.length > 1 ? `<button class="bt sec" onclick="proxFase()">Pular</button>` : ""}`;
+}
+function proxFase(){
+  if(!RUN) return;
+  RUN.i++;
+  if(RUN.i >= RUN.fases.length){ fimRun(); return; }
+  const [s, txt] = RUN.fases[RUN.i];
+  RUN.fim = Date.now() + s * 1000 / VEL;
+  if($("#runRot")) $("#runRot").textContent = txt || "";
+  if($("#runSub") && RUN.fases.length > 1) $("#runSub").textContent = `rodada ${RUN.i + 1} de ${RUN.fases.length}`;
+  if(!RUN.op.quiet && RUN.i === 0) sinalInicio();
+  if(txt && RUN.fases.length > 1) setTimeout(() => falar(txt), RUN.i === 0 ? 500 : 900);
+}
+function tick(){
+  if(!RUN) return;
+  const el = $("#runNum"); if(!el){ pararRun(); return; }
+  if(RUN.resto != null) return;
+  const r = Math.max(0, RUN.fim - Date.now());
+  el.textContent = fmt(Math.ceil(r / 1000 * VEL));
+  if(r <= 0){ if(RUN.i < RUN.fases.length - 1 && !RUN.op.quiet) sinalFim(); proxFase(); }
+}
+function fimRun(){
+  const op = RUN.op; clearInterval(RUN.timer); RUN = null;
+  if(op.quiet) sinalSuave(); else sinalFim();
+  if(!op.timer) setTimeout(() => falar("Pronto."), 900);
+  if($("#runNum")) $("#runNum").textContent = op.timer ? "0:00" : "Pronto";
+  if($("#runRot") && !op.timer) $("#runRot").textContent = "Tempo.";
+  if($("#runSub")) $("#runSub").textContent = "";
+  if($("#runBts")) $("#runBts").innerHTML = `<p style="margin:6px 0 0">Tempo.</p>`;
+}
+function pausarRun(){ if(!RUN) return; RUN.resto = Math.max(0, RUN.fim - Date.now()); botoesRun(); }
+function continuarRun(){ if(!RUN) return; RUN.fim = Date.now() + RUN.resto; RUN.resto = null; botoesRun(); }
+function pararRun(redesenhar){ if(RUN){ clearInterval(RUN.timer); RUN = null; } if(window.speechSynthesis) try{ speechSynthesis.cancel(); }catch(e){} if(redesenhar && F) desenharFlow(); }
+function olharMem(j, s){
+  ac(); acender(); pararRun();
+  F.d.mem[j] = "olhar";
+  RUN = {fases:[[s, ""]], op:{quiet:true, timer:true}, i:0, fim:Date.now() + s * 1000 / VEL, resto:null};
+  if($("#runBts")) $("#runBts").innerHTML = `<p style="margin:6px 0 0">Olhando…</p>`;
+  RUN.timer = setInterval(() => {
+    const el = $("#runNum"); if(!el || !RUN){ pararRun(); return; }
+    const r = Math.max(0, RUN.fim - Date.now()); el.textContent = fmt(Math.ceil(r / 1000 * VEL));
+    if(r <= 0){ clearInterval(RUN.timer); RUN = null; sinalFim(); falar("Esconda o modelo. Desenhe de lembrança."); F.d.mem[j] = "desenhar"; desenharFlow(); }
+  }, 200);
+}
+
+/* ================= EMPERREI ================= */
+function emperrei(){
+  const ctx = F && !F.emp ? F.c : cartaPorId(sugestao().id);
+  const irmas = ctx && ctx.tipo === "carta" ? FRENTES.filter(f => f !== ctx.frente).map(f => ESC[ctx.escada].degraus[ctx.degrau-1].cartas[f]) : [];
+  const op = e => {
+    if(e.id === "E1") return irmas.length ? irmas.map(id => `<button class="bt sec" onclick="fFechar();trocarPara('${id}')">${esc(FR[C[id].frente])}: ${esc(C[id].nome)}</button>`).join("") : `<p class="discreto peq" style="margin:4px 0 0">Esta carta não tem outra frente. Tente outra saída.</p>`;
+    if(e.rodadas) return `<button class="bt sec" onclick="fFechar();empRodada('${e.id}')">Começar</button>`;
+    if(e.id === "E5") return `<button class="bt sec" onclick="fFechar();voltarAmanha()">Parar por hoje</button>`;
+    return `<button class="bt sec" onclick="fFechar()">${F ? "Voltar à carta" : "Entendi"}</button>`;
+  };
+  fFicha({c:"var(--e-tr)", icone:ICO.traco, kicker:"Emperrei", titulo:DADOS.emperreiFrase || "Escolha uma saída.", classeFechar:"bt sec",
+    corpo:DADOS.emperrei.map(e => `<div class="ff-nota"><b>${esc(e.nome)}</b>${esc(e.fala || e.txt)}${e.fonte ? `<br><span class="discreto peq">Inspirado em: ${esc(e.fonte)}</span>` : ""}<div style="margin-top:6px">${op(e)}</div></div>`).join("")});
+}
+function trocarPara(id){ pararRun(); PILHA = []; F = null; abrirCarta(id); }
+function empRodada(eid){
+  const e = EMP[eid];
+  if(F) PILHA.push(F);
+  F = {emp:true, c:{nome:e.nome, material:"", rodadas:e.rodadas}, dur:10, i:0, d:{lista:[], mem:{}},
+    telas:[{t:"rodadas"}, {t:"fim", html:`<h1 class="tit" style="margin-top:30px">${eid === "E2" ? "Feito vale." : "Feito."}</h1><p class="discreto">${PILHA.length ? "Volte à carta quando quiser." : "A folha também vale. Se quiser guardá-la, faça uma carta da Porta ou do Traço."}</p>`}]};
+  mostrarFlow(true); acender(); desenharFlow();
+  rodar(e.rodadas["10"], {});
+}
+function voltarAmanha(){
+  const c = F && !F.emp ? F.c : cartaPorId(sugestao().id);
+  if(F && !F.emp){ S.folhas.unshift({id:novoId(), data:new Date().toISOString(), carta:c.id, dur:F.dur, nota:"Parei aqui.", parou:true, foto:false}); S.total++; }
+  S.amanha = S.amanha.filter(l => !(l.motivo === "voltar" && l.carta === c.id));
+  S.amanha.push({id:novoId(), carta:c.id, motivo:"voltar", txt:`Ontem você parou em ${c.nome}. Hoje é um bom dia para retomar.`, desde:hoje()});
+  save(); PILHA = [];
+  if(F){ pararRun(); apagar(); F = null; mostrarFlow(false); }
+  render(); toast("Por hoje, chega.");
+}
+
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(){
+  const kit = (C.PF1.material || "").split(/,\s*(?![^()]*\))/).map(s => s.trim()).filter(Boolean);
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:"Bem-vindo", titulo:"O Galpão", classeFechar:"bt sec",
+    corpo:`<p>Um galpão de ofícios e artes, aberto aos poucos. A primeira ala acesa é o <b>Desenho</b>.</p>
+      <p>O trabalho é no papel. O celular diz o que fazer, marca o tempo e guarda a folha. Sem pontos e sem medalhas. Tudo fica só neste aparelho.</p>
+      <div class="ff-nota"><b>O kit</b>${kit.map(k => "· " + esc(k.charAt(0).toUpperCase() + k.slice(1).replace(/\.$/, ""))).join("<br>")}</div>
+      <p class="discreto peq">A Porta tem sete primeiras folhas. Com cinco, as escadas abrem.</p>`,
+    botoes:`<button class="bt sec" onclick="S.boas=true;save();fFechar();render()">Vou juntar o kit</button><button class="bt" onclick="S.boas=true;save();fFechar();abrirCarta('PF1')">Abrir a Porta</button>`});
+}
+
+/* ================= INÍCIO ================= */
+fNotiIniciar({lista:NOTICIAS, chave:"galpao-noticias", app:"Galpão", artigo:"no", jaUsava:localStorage.getItem(KEY) != null});
+render();
+if(!S.boas) setTimeout(boasVindas, 300);
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(F) acender(); else render(); });
+</script>
+</body>
+</html>
