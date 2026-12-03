@@ -108,6 +108,52 @@ textarea{min-height:84px;resize:vertical}
 .andamento .foto-g{max-height:180px;object-fit:cover}
 .preparo b{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--grafite);opacity:.7}
 
+/* Ferramentas */
+.f-cab .f-cfg.f-ferr{right:50px;display:flex;align-items:center;justify-content:center}
+.f-cab.dois h1,.f-cab.dois p{padding-right:102px}
+.ferr{scroll-margin-top:10px}
+.centro-bts{text-align:center}
+.met-lin{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+.met-est{font-size:.95em;color:var(--suave);margin:6px 0 10px;min-height:1.3em;text-align:center;font-variant-numeric:tabular-nums}
+.nivel svg{display:block;width:min(240px,70vw);height:auto;margin:6px auto 0}
+.niv-fundo{fill:var(--papel);stroke:var(--linha);stroke-width:2}
+.niv-anel{fill:none;stroke:var(--linha);stroke-width:1}
+.niv-alvo{fill:none;stroke:var(--grafite);stroke-width:2}
+.niv-bolha{fill:var(--acento);fill-opacity:.55;stroke:var(--acento);stroke-width:2}
+.nivel.ok .niv-bolha{fill-opacity:.95}
+.nivel.ok .met-est{color:var(--grafite);font-weight:600}
+.regua{margin:0 -16px;border-top:2px solid var(--grafite);overflow:hidden;height:46px}
+.regua-svg line{stroke:var(--grafite);stroke-width:1}
+.regua-svg text{fill:var(--grafite);font:600 12px "Source Sans 3",sans-serif}
+.calib{display:flex;justify-content:center;margin:6px 0}
+#calibRet{width:70%;border:2px solid var(--grafite);border-radius:10px;background-image:repeating-linear-gradient(45deg,transparent 0 6px,var(--hach) 6px 7px)}
+#reguaTela{position:fixed;inset:0;z-index:70;background:var(--papel);cursor:pointer}
+#reguaTela svg{position:absolute;left:0;top:0;border-left:2px solid var(--grafite)}
+#reguaTela small{position:absolute;right:14px;bottom:14px;color:var(--suave);font-size:13px}
+.transf{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.transf svg{display:block;width:100%;height:auto}
+.transf line{stroke:var(--grafite);stroke-width:1}
+.transf text{fill:var(--suave);font:600 11px "Source Sans 3",sans-serif}
+.tr-fundo{fill:var(--papel);stroke:var(--linha)}
+.transf .tr-base{stroke-width:2}
+.transf .tr-braco{stroke:var(--acento);stroke-width:2.5}
+.tr-arco{fill:none;stroke:var(--acento);stroke-width:2}
+.tr-pega{fill:var(--acento)}
+.tr-centro{fill:var(--grafite)}
+.transf-leit{text-align:center;margin:4px 0;font-size:1.1em}
+.transf-leit b{font-family:Fraunces,Georgia,serif;font-size:1.8em}
+.alav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.alav label{font-size:.9em;margin:6px 0 0}
+.alav input{width:100%;font:inherit;font-size:1.2em;font-weight:600;text-align:center;color:var(--grafite);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:8px 4px;margin-top:4px}
+.alav-des svg{display:block;width:100%;max-width:360px;height:auto;margin:10px auto 0}
+.al-barra{stroke:var(--grafite);stroke-width:5;stroke-linecap:round}
+.al-apoio{fill:var(--grafite)}
+.al-carga{fill:var(--acento);fill-opacity:.7}
+.al-seta{fill:none;stroke:var(--acento);stroke-width:2.5;stroke-linecap:round}
+.alav-des text{fill:var(--suave);font:600 12px "Source Sans 3",sans-serif}
+.alav-res{margin:8px 0;font-size:1.05em}
+@media (max-width:420px){ .alav{grid-template-columns:1fr} }
+
 /* Gaveta */
 .gav{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:8px 0 16px}
 .folha{aspect-ratio:3/4;border-radius:10px;border:1px solid var(--linha);background:var(--cartao);overflow:hidden;cursor:pointer;padding:0;font:inherit;color:var(--grafite);display:flex;flex-direction:column;justify-content:flex-end;position:relative;text-align:left;-webkit-text-fill-color:currentColor}
@@ -422,6 +468,11 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-02-ferr", titulo:"Uma caixa de ferramentas", itens:[
+    "No alto, ao lado da engrenagem, há agora uma caixa de ferramentas para usar fora das cartas.",
+    "Nível de bolha, que usa o sensor de inclinação do celular deitado sobre a peça.",
+    "Régua na tela, calibrada uma vez com um cartão de banco, e transferidor para medir ângulos.",
+    "A conta da alavanca: carga, braços e a força que sobra para a sua mão, com um desenho da barra."]},
   {id:"2026-12-02-mec", titulo:"O Galpão agora é das artes mecânicas", itens:[
     "O Desenho ganhou um app só dele, a Claraboia. Quem desenhava aqui pode exportar o Desenho e importá-lo lá: nada foi apagado.",
     "O Galpão abre a ala das Engenhocas: a Porta \"Primeiras peças\" (sete cartas), o botão Emperrei e a escada da Alavanca inteira, com 15 cartas e 5 peças de prova.",
@@ -651,11 +702,213 @@ function jaSei(e, n){
   save(); fFechar(); render(); toast(`Degrau ${DADOS.degraus[n-1]} aberto.`);
 }
 
+/* ================= FERRAMENTAS (fora das cartas; só as preferências ficam guardadas) ================= */
+const FERR_PADRAO = {pxmm:0, zeroB:0, zeroG:0, carga:500, bc:10, be:30};
+function FA(){ const f = S.ajustes.ferr = S.ajustes.ferr || {}; for(const k in FERR_PADRAO) if(!(k in f)) f[k] = FERR_PADRAO[k]; return f; }
+const FERR = [["ferrNivel","Nível"],["ferrRegua","Régua"],["ferrTransf","Transferidor"],["ferrAlav","Alavanca"]];
+const ICO_FERR = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg>';
+function irFerr(sec){ ABA = "ferramentas"; render(); const el = document.getElementById(sec); el ? el.scrollIntoView({block:"start"}) : window.scrollTo(0, 0); }
+function ferrParar(){ nivelParar(); }
+const num1 = x => x.toLocaleString("pt-BR", {maximumFractionDigits:1});
+
+/* nível de bolha: o sensor de inclinação do aparelho, com o celular deitado sobre a superfície */
+let NIV = null;
+async function nivelLigar(){
+  if(!("DeviceOrientationEvent" in window)){ toast("Este aparelho não informa a inclinação."); return; }
+  try{
+    if(typeof DeviceOrientationEvent.requestPermission === "function" && await DeviceOrientationEvent.requestPermission() !== "granted"){ toast("Sem permissão para ler a inclinação."); return; }
+  }catch(e){ toast("Sem permissão para ler a inclinação."); return; }
+  NIV = {b:null, g:null, ok:false};
+  window.addEventListener("deviceorientation", nivelLer);
+  acender(); render();
+  setTimeout(() => { if(NIV && NIV.b === null){ const e = document.getElementById("nivEst"); if(e) e.textContent = "Nenhuma leitura chegou. Este aparelho talvez não tenha o sensor (um computador, por exemplo)."; } }, 2500);
+}
+function nivelLer(e){ if(!NIV || e.beta === null || e.gamma === null) return; NIV.b = e.beta; NIV.g = e.gamma; nivelVer(); }
+function nivelParar(){ if(NIV){ window.removeEventListener("deviceorientation", nivelLer); NIV = null; apagar(); } }
+function nivelPararBt(){ nivelParar(); render(); }
+function nivelZerar(){
+  if(!NIV || NIV.b === null){ toast("Espere a primeira leitura."); return; }
+  FA().zeroB = NIV.b; FA().zeroG = NIV.g; save(); render(); toast("Esta posição agora conta como nivelada.");
+}
+function nivelLimpar(){ FA().zeroB = 0; FA().zeroG = 0; save(); render(); }
+function nivelVer(){
+  if(!NIV || NIV.b === null) return;
+  const F = FA(), b = NIV.b - F.zeroB, g = NIV.g - F.zeroG, R = 62, esc10 = R / 10;
+  let x = -g * esc10, y = -b * esc10; const d = Math.hypot(x, y); if(d > R){ x *= R / d; y *= R / d; }
+  const bolha = document.getElementById("nivBolha"); if(bolha) bolha.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+  const ok = Math.abs(b) < 0.5 && Math.abs(g) < 0.5;
+  const est = document.getElementById("nivEst");
+  if(est) est.textContent = ok ? "Nivelado." : `Frente e fundo: ${num1(Math.abs(b))}° · lados: ${num1(Math.abs(g))}°`;
+  const box = document.getElementById("nivBox"); if(box) box.classList.toggle("ok", ok);
+  if(ok && !NIV.ok) sinalSuave();
+  NIV.ok = ok;
+}
+function ferrNivelHTML(){
+  const F = FA(), zerado = F.zeroB || F.zeroG;
+  let h = `<section class="cartao ferr" id="ferrNivel"><div class="etq">Nível de bolha · Estrutura, base, prateleira</div>`;
+  if(!NIV){
+    return h + `<p class="peq" style="margin:0 0 6px">Deite o celular, com a tela para cima, sobre a superfície que quer conferir. A bolha corre para o lado mais alto, como num nível de pedreiro.</p>
+      <button class="bt grande" onclick="nivelLigar()">Ligar o nível</button>
+      <p class="discreto peq">Para conferir se algo está de pé e reto, o mais fiel ainda é o prumo: um fio com um peso na ponta.</p></section>`;
+  }
+  h += `<div class="nivel" id="nivBox"><svg viewBox="-80 -80 160 160" aria-hidden="true">
+      <circle r="76" class="niv-fundo"/><circle r="12" class="niv-alvo"/><circle r="38" class="niv-anel"/>
+      <line x1="-76" y1="0" x2="76" y2="0" class="niv-anel"/><line x1="0" y1="-76" x2="0" y2="76" class="niv-anel"/>
+      <g id="nivBolha"><circle r="13" class="niv-bolha"/></g></svg>
+    <p class="met-est" id="nivEst" aria-live="polite">Lendo o sensor…</p></div>
+    <div class="centro-bts"><button class="bt sec" onclick="nivelZerar()">Zerar aqui</button><button class="bt sec" onclick="nivelPararBt()">Desligar</button></div>
+    <p class="discreto peq">Se a capinha ou a câmera deixam o celular torto, ponha-o numa superfície que você sabe que está nivelada e toque em "Zerar aqui".${zerado ? ` <button class="lnk peq" onclick="nivelLimpar()">voltar ao zero de fábrica</button>` : ""}</p>`;
+  setTimeout(nivelVer, 0);
+  return h + `</section>`;
+}
+
+/* régua: a tela medida em milímetros, depois de calibrada com um cartão */
+const CARTAO_MM = 53.98;   // lado curto de um cartão de banco ou de transporte (ISO/IEC 7810 ID-1)
+const PXMM_PADRAO = 6.3;   // chute para celulares, antes de calibrar
+const pxmm = () => FA().pxmm || PXMM_PADRAO;
+let CALIB = false;
+window.addEventListener("resize", () => { if(ABA === "ferramentas") reguaDesenhar(); });
+function reguaSVG(larg, vertical){
+  const p = pxmm(), mm = Math.floor((larg - 4) / p);
+  let t = "";
+  for(let i = 0; i <= mm; i++){
+    const pos = 2 + i * p, h = i % 10 === 0 ? 26 : (i % 5 === 0 ? 17 : 10);
+    t += vertical ? `<line x1="0" y1="${pos.toFixed(2)}" x2="${h}" y2="${pos.toFixed(2)}"/>` : `<line x1="${pos.toFixed(2)}" y1="0" x2="${pos.toFixed(2)}" y2="${h}"/>`;
+    if(i % 10 === 0) t += vertical ? `<text x="30" y="${(pos + 5).toFixed(2)}">${i / 10}</text>` : `<text x="${(pos + 3).toFixed(2)}" y="40">${i / 10}</text>`;
+  }
+  return vertical ? `<svg class="regua-svg" width="60" height="${larg}" aria-hidden="true">${t}</svg>` : `<svg class="regua-svg" width="${larg}" height="46" aria-hidden="true">${t}</svg>`;
+}
+function reguaDesenhar(){
+  const box = document.getElementById("reguaBox"); if(!box) return;
+  box.innerHTML = reguaSVG(box.clientWidth, false);
+  const c = document.getElementById("calibRet"); if(c) c.style.height = (CARTAO_MM * pxmm()).toFixed(1) + "px";
+}
+function calibAbrir(){ CALIB = !CALIB; render(); }
+function calibMuda(f){ FA().pxmm = Math.max(2, Math.min(20, pxmm() * f)); save(); reguaDesenhar(); }
+function calibPronto(){ if(!FA().pxmm) FA().pxmm = PXMM_PADRAO; save(); CALIB = false; render(); toast("Régua calibrada para este aparelho."); }
+function reguaTela(){
+  const d = document.createElement("div"); d.id = "reguaTela"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Régua em tela cheia. Toque para fechar.");
+  d.innerHTML = reguaSVG(window.innerHeight, true) + `<small>toque para fechar · centímetros</small>`;
+  const fechar = () => { d.remove(); document.removeEventListener("keydown", tecla); };
+  const tecla = e => { if(e.key === "Escape") fechar(); };
+  d.onclick = fechar; document.addEventListener("keydown", tecla); document.body.appendChild(d);
+}
+function ferrReguaHTML(){
+  const cal = !!FA().pxmm;
+  let h = `<section class="cartao ferr" id="ferrRegua"><div class="etq">Régua · Medida, Alavanca</div>
+    <div class="regua" id="reguaBox"></div>`;
+  if(CALIB){
+    h += `<p class="peq" style="margin:8px 0 6px">Encoste um cartão de banco ou de transporte na tela, deitado, com o lado curto de pé. Ajuste até a faixa ter a mesma altura do cartão (54 mm).</p>
+      <div class="calib"><div id="calibRet"></div></div>
+      <div class="met-lin"><button class="chip" onclick="calibMuda(0.98)" aria-label="Diminuir bastante">−−</button><button class="chip" onclick="calibMuda(0.997)" aria-label="Diminuir um pouco">−</button>
+        <button class="chip" onclick="calibMuda(1.003)" aria-label="Aumentar um pouco">+</button><button class="chip" onclick="calibMuda(1.02)" aria-label="Aumentar bastante">++</button></div>
+      <button class="bt grande" onclick="calibPronto()">Está igual ao cartão</button>`;
+  } else {
+    h += `<p class="peq" style="margin:8px 0 6px">${cal ? "Calibrada para este aparelho. Encoste a peça na borda de cima da régua." : "Ainda sem calibrar: as medidas são só aproximadas. Leva um minuto, com qualquer cartão de banco."}</p>
+      <div class="centro-bts"><button class="bt${cal ? " sec" : ""}" onclick="calibAbrir()">${cal ? "Calibrar de novo" : "Calibrar"}</button><button class="bt sec" onclick="reguaTela()">Tela cheia</button></div>`;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(reguaDesenhar));
+  return h + `</section>`;
+}
+
+/* transferidor: arraste o braço até o segundo lado do ângulo */
+let ANG = 60;
+function transfSVG(){
+  const R = 140; let t = "";
+  for(let a = 0; a <= 180; a++){
+    const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), l = a % 10 === 0 ? 16 : (a % 5 === 0 ? 10 : 5);
+    t += `<line x1="${(c * R).toFixed(2)}" y1="${(-s * R).toFixed(2)}" x2="${(c * (R - l)).toFixed(2)}" y2="${(-s * (R - l)).toFixed(2)}"/>`;
+    if(a % 30 === 0) t += `<text x="${(c * (R - 28)).toFixed(1)}" y="${(a % 180 === 0 ? -9 : -s * (R - 28) + 4).toFixed(1)}" text-anchor="middle">${a}</text>`;
+  }
+  const r = ANG * Math.PI / 180;
+  return `<svg viewBox="-150 -152 300 162" id="transfSvg" role="img" aria-label="Transferidor marcando ${ANG} graus">
+    <path d="M -${R} 0 A ${R} ${R} 0 0 1 ${R} 0 Z" class="tr-fundo"/>${t}
+    <line x1="-${R}" y1="0" x2="${R}" y2="0" class="tr-base"/>
+    <path d="M 34 0 A 34 34 0 0 0 ${(34 * Math.cos(r)).toFixed(2)} ${(-34 * Math.sin(r)).toFixed(2)}" class="tr-arco"/>
+    <line x1="0" y1="0" x2="${(Math.cos(r) * R).toFixed(2)}" y2="${(-Math.sin(r) * R).toFixed(2)}" class="tr-braco"/>
+    <circle cx="${(Math.cos(r) * (R - 66)).toFixed(2)}" cy="${(-Math.sin(r) * (R - 66)).toFixed(2)}" r="9" class="tr-pega"/>
+    <circle r="3.5" class="tr-centro"/></svg>`;
+}
+function transfMover(e){
+  const sv = document.getElementById("transfSvg"); if(!sv) return;
+  const b = sv.getBoundingClientRect(), k = 300 / b.width, x = (e.clientX - b.left) * k - 150, y = (e.clientY - b.top) * k - 152;
+  let a = Math.round(Math.atan2(-y, x) * 180 / Math.PI); if(a < 0) a = x > 0 ? 0 : 180;
+  ANG = Math.max(0, Math.min(180, a)); transfVer();
+}
+function transfVer(){
+  const w = document.getElementById("transfBox"); if(!w) return;
+  w.innerHTML = transfSVG();
+  document.getElementById("transfLeit").innerHTML = `<b>${ANG}°</b> <span class="discreto">· do outro lado, ${180 - ANG}°</span>`;
+}
+function transfPasso(d){ ANG = Math.max(0, Math.min(180, ANG + d)); transfVer(); }
+function transfLigar(){
+  const w = document.getElementById("transfBox"); if(!w || w._ok) return; w._ok = true;
+  let arr = false;
+  w.addEventListener("pointerdown", e => { arr = true; w.setPointerCapture(e.pointerId); transfMover(e); e.preventDefault(); });
+  w.addEventListener("pointermove", e => { if(arr) transfMover(e); });
+  w.addEventListener("pointerup", () => arr = false); w.addEventListener("pointercancel", () => arr = false);
+}
+function ferrTransfHTML(){
+  setTimeout(() => { transfVer(); transfLigar(); }, 0);
+  return `<section class="cartao ferr" id="ferrTransf"><div class="etq">Transferidor · ângulos de corte, braços, rampas</div>
+    <p class="peq" style="margin:0 0 6px">Ponha a peça sobre a tela com o canto no ponto do meio e um lado sobre a linha de baixo. Arraste o braço até o outro lado.</p>
+    <div class="transf" id="transfBox"></div>
+    <p class="transf-leit" id="transfLeit" aria-live="polite"></p>
+    <div class="met-lin"><button class="chip" onclick="transfPasso(-1)" aria-label="1 grau a menos">−1°</button><button class="chip" onclick="ANG=90;transfVer()">90°</button><button class="chip" onclick="ANG=45;transfVer()">45°</button><button class="chip" onclick="transfPasso(1)" aria-label="1 grau a mais">+1°</button></div>
+    <p class="discreto peq">O ângulo não depende do tamanho da tela: este não precisa de calibrar.</p></section>`;
+}
+
+/* alavanca: carga × braço da carga = esforço × braço do esforço */
+function alavLer(){
+  const v = id => { const x = parseFloat(String(document.getElementById(id).value).replace(",", ".")); return isFinite(x) && x > 0 ? x : 0; };
+  const F = FA(); F.carga = v("alCarga"); F.bc = v("alBc"); F.be = v("alBe"); save(); alavVer();
+}
+function alavVer(){
+  const F = FA(), o = document.getElementById("alavRes"), d = document.getElementById("alavDes"); if(!o) return;
+  if(!F.carga || !F.bc || !F.be){ o.innerHTML = `<span class="discreto">Preencha os três números.</span>`; if(d) d.innerHTML = ""; return; }
+  const esf = F.carga * F.bc / F.be, vm = F.be / F.bc;
+  o.innerHTML = `Força na sua ponta: <b>${num1(esf)} g</b><br><span class="discreto peq">${vm >= 1 ? `A alavanca multiplica a força por ${num1(vm)}; em troca, sua mão anda ${num1(vm)} vezes mais que a carga.` : `Aqui é preciso ${num1(1 / vm)} vezes mais força que a carga, mas a carga anda ${num1(1 / vm)} vezes mais que a sua mão: é a alavanca da pinça e do remo, que troca força por caminho.`}</span>`;
+  if(d){
+    const tot = F.bc + F.be, W = 280, x0 = 10, xa = x0 + W * F.bc / tot, xb = x0 + W;
+    const rc = Math.min(18, 6 + Math.sqrt(F.carga) / 4), re = Math.max(4, Math.min(18, 6 + Math.sqrt(esf) / 4));
+    d.innerHTML = `<svg viewBox="0 0 300 92" role="img" aria-label="Desenho da alavanca">
+      <line x1="${x0}" y1="40" x2="${xb}" y2="40" class="al-barra"/>
+      <path d="M ${xa.toFixed(1)} 42 l -12 22 h 24 z" class="al-apoio"/>
+      <rect x="${x0}" y="${(38 - 2 * rc).toFixed(1)}" width="${(2 * rc).toFixed(1)}" height="${(2 * rc).toFixed(1)}" class="al-carga"/>
+      <line x1="${xb - 4}" y1="${(36 - 2 * re - 10).toFixed(1)}" x2="${xb - 4}" y2="36" class="al-seta"/><path d="M ${xb - 9} 30 l 5 6 l 5 -6" class="al-seta"/>
+      <text x="${((x0 + xa) / 2).toFixed(1)}" y="84" text-anchor="middle">${num1(F.bc)} cm</text>
+      <text x="${((xa + xb) / 2).toFixed(1)}" y="84" text-anchor="middle">${num1(F.be)} cm</text></svg>`;
+  }
+}
+function ferrAlavHTML(){
+  const F = FA();
+  setTimeout(alavVer, 0);
+  return `<section class="cartao ferr" id="ferrAlav"><div class="etq">Alavanca · a conta de Arquimedes</div>
+    <p class="peq" style="margin:0 0 6px">A carga vezes a distância dela até o apoio é igual à força vezes a distância da sua mão até o apoio. Meça com a régua, faça a conta aqui e depois confira na peça.</p>
+    <div class="alav">
+      <label>Carga <span class="discreto peq">(g)</span><input type="text" inputmode="decimal" id="alCarga" value="${F.carga || ""}" oninput="alavLer()"></label>
+      <label>Da carga ao apoio <span class="discreto peq">(cm)</span><input type="text" inputmode="decimal" id="alBc" value="${F.bc || ""}" oninput="alavLer()"></label>
+      <label>Do apoio à sua mão <span class="discreto peq">(cm)</span><input type="text" inputmode="decimal" id="alBe" value="${F.be || ""}" oninput="alavLer()"></label></div>
+    <div class="alav-des" id="alavDes"></div>
+    <p class="alav-res" id="alavRes" aria-live="polite"></p>
+    <p class="discreto peq">A conta não leva em conta o peso da própria barra nem o atrito: a peça de verdade sempre pede um pouco mais.</p></section>`;
+}
+
+function telaFerramentas(){
+  let h = `<div class="f-dia"><h2>Ferramentas</h2><span>fora das cartas, quando quiser</span></div>`;
+  h += `<div class="chips" role="group" aria-label="Ir para">${FERR.map(([id, n]) => `<button class="chip" onclick="irFerr('${id}')">${n}</button>`).join("")}</div>`;
+  h += ferrNivelHTML() + ferrReguaHTML() + ferrTransfHTML() + ferrAlavHTML();
+  h += `<p class="discreto peq">O app só lê o sensor de inclinação enquanto o nível está ligado, e nada sai do aparelho. Ao sair desta tela, o nível desliga.</p>`;
+  return h;
+}
+const ferrAtalho = () => `<p class="discreto peq">Ferramentas da ala: ${[["ferrRegua","régua"],["ferrNivel","nível"],["ferrTransf","transferidor"],["ferrAlav","conta da alavanca"]].map(([id, n]) => `<button class="lnk peq" onclick="irFerr('${id}')">${n}</button>`).join(" · ")}</p>`;
+
 /* ================= NAVEGAÇÃO ================= */
 let ABA = "bancada";
 const ABAS = [["bancada","Bancada"],["galpao","Galpão"],["gaveta","Gaveta"],["estante","Estante"]];
 function topoHTML(){
-  return `<div class="f-cab"><h1>Galpão</h1><p>Ala das Engenhocas · artes mecânicas</p>
+  return `<div class="f-cab dois"><h1>Galpão</h1><p>Ala das Engenhocas · artes mecânicas</p>
+    <button class="f-cfg f-ferr" aria-label="Ferramentas" title="Ferramentas"${ABA === "ferramentas" ? ' aria-current="page"' : ""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
     <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
@@ -667,10 +920,10 @@ function aplicarAjustes(){
 function render(){
   aplicarAjustes(); soltarURLs();
   $("#topo").innerHTML = topoHTML();
-  $("#main").innerHTML = ({bancada:telaBancada, galpao:telaGalpao, gaveta:telaGaveta, estante:telaEstante, ajustes:telaAjustes})[ABA]();
+  $("#main").innerHTML = ({bancada:telaBancada, galpao:telaGalpao, gaveta:telaGaveta, estante:telaEstante, ajustes:telaAjustes, ferramentas:telaFerramentas})[ABA]();
   pintarFotos($("#main")); fNotiMarca();
 }
-function irAba(k){ ABA = k; render(); window.scrollTo(0, 0); }
+function irAba(k){ if(ABA === "ferramentas" && k !== "ferramentas") ferrParar(); ABA = k; render(); window.scrollTo(0, 0); }
 
 /* ================= BANCADA ================= */
 function telaBancada(){
@@ -727,6 +980,7 @@ function telaGalpao(){
     if(pr.length) h += `<div class="etq" style="margin-top:12px">Cartas suas</div><div class="f-mao mini">${pr.map(p => cartaHTML(p)).join("")}</div>`;
     h += `</div>`;
   }
+  h += ferrAtalho();
   h += `<p class="discreto peq">Cada degrau abre com 2 cartas do degrau anterior (em qualquer frente) e a peça de prova, ou com "já sei fazer".</p>`;
   return h;
 }
