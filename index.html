@@ -390,7 +390,7 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -691,6 +691,11 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
+    "Os apps da família ganharam casa própria. Agora o Galpão fica em clarejo.com.br/galpao, e o endereço antigo continua funcionando: ele traz você para cá.",
+    "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
+    "Se você tinha instalado o app no celular, abra clarejo.com.br/galpao e instale de novo. Depois pode apagar o ícone antigo."
+  ]},
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora o Galpão tem som próprio ao abrir: uma catraca e uma batida de bigorna. Ao trocar de aba, um tique de engrenagem.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",
@@ -1279,7 +1284,7 @@ function telaAjustes(){
   return `<h1 class="tit">Ajustes</h1>
    <div class="cartao" style="cursor:pointer" onclick="fSomAlternar()"><div class="etq">Sons</div><b>Abertura e troca de aba: <span class="fsom-estado">${fSomEstado()}</span></b><p class="discreto peq" style="margin:2px 0 0">Toque para ligar ou desligar. Vale para todos os apps.</p></div>
    <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub" style="margin:2px 0 0">${fNotiResumo()}</p></div>
-    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://nelsonsntn.github.io/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></div>
+    <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://clarejo.com.br/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></div>
    <div class="cartao" style="cursor:pointer" onclick="comoUsar()"><div class="etq">Como usar</div><b>O Galpão em poucas linhas ›</b></div>
    <div class="cartao" style="cursor:pointer" onclick="percurso()"><div class="etq">Seu percurso</div><b>${S.total} ${S.total === 1 ? "peça" : "peças"} · Porta ${portaFeitas()} de 7 ›</b></div>
    <div class="cartao" style="cursor:pointer" onclick="instalar()"><div class="etq">Instalar</div><b>Pôr o Galpão na tela inicial ›</b><p class="discreto peq" style="margin:2px 0 0">Funciona sem internet. No iPhone, instalar protege as peças e as fotos.</p></div>
@@ -1705,7 +1710,7 @@ function passagem(){
       <p>Neste aparelho ${n === 1 ? "há 1 folha" : "há " + n + " folhas"} do seu Desenho. Nada foi apagado.</p>
       <ol><li>Exporte o seu Desenho aqui.</li><li>Abra a Claraboia e, em ⚙, importe o arquivo.</li></ol>
       <p class="discreto peq">Este aviso também fica no ⚙.</p>`,
-    botoes:`<button class="bt sec" onclick="exportarDesenho()">Exportar meu Desenho</button><button class="bt" onclick="location.href='https://nelsonsntn.github.io/claraboia/'">Abrir a Claraboia</button>`});
+    botoes:`<button class="bt sec" onclick="exportarDesenho()">Exportar meu Desenho</button><button class="bt" onclick="location.href='https://clarejo.com.br/claraboia/'">Abrir a Claraboia</button>`});
 }
 async function exportarDesenho(){
   const o = desenhoAntigo(); if(!o) return;
