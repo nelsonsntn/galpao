@@ -70,6 +70,9 @@ textarea{min-height:84px;resize:vertical}
 .durs .chip{flex:1;text-align:center;padding:8px 4px}
 .lembrete{border-left:3px solid var(--acento);border-radius:0 var(--raio) var(--raio) 0}
 .contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
+.cartao.mais-dia{display:block;width:100%;text-align:left;border-style:dashed;margin:18px 0 12px;cursor:pointer;font:inherit;color:inherit}
+.cartao.mais-dia b,.cartao.link-mais b{display:block;font-size:1.05em}
+.cartao.link-mais{cursor:pointer}
 .emperrei{display:inline-flex;gap:8px;align-items:center;border:1px dashed var(--suave);border-radius:999px;padding:7px 14px;background:none;color:var(--grafite);font:inherit;cursor:pointer}
 
 /* Galpão (mapa) */
@@ -691,6 +694,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Bancada mais limpa", itens:[
+    "A Bancada continua mostrando só o que é do dia.",
+    "No fim dela, “＋ Acrescentar ao dia” reúne o resto: outra carta, as ferramentas e a Estante."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora o Galpão fica em clarejo.com.br/galpao, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -1143,7 +1150,7 @@ function topoHTML(){
   return `<div class="f-cab dois"><h1>Galpão</h1><p>Ala das Engenhocas · artes mecânicas</p>
     <button class="f-cfg f-ferr" aria-label="Ferramentas" title="Ferramentas"${ABA === "ferramentas" ? ' aria-current="page"' : ""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
     <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
-    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${ABA === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
+    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${(ABA === "mais" ? "bancada" : ABA) === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>`;
 }
 function aplicarAjustes(){
   if(S.ajustes.tema === "auto") document.documentElement.removeAttribute("data-theme");
@@ -1153,7 +1160,7 @@ function aplicarAjustes(){
 function render(){
   aplicarAjustes(); soltarURLs();
   $("#topo").innerHTML = topoHTML();
-  $("#main").innerHTML = ({bancada:telaBancada, galpao:telaGalpao, gaveta:telaGaveta, estante:telaEstante, ajustes:telaAjustes, ferramentas:telaFerramentas})[ABA]();
+  $("#main").innerHTML = ({bancada:telaBancada, galpao:telaGalpao, gaveta:telaGaveta, estante:telaEstante, ajustes:telaAjustes, mais:telaMais, ferramentas:telaFerramentas})[ABA]();
   pintarFotos($("#main")); fNotiMarca();
 }
 function irAba(k){ if(ABA === "ferramentas" && k !== "ferramentas") ferrParar(); ABA = k; render(); window.scrollTo(0, 0); }
@@ -1181,7 +1188,18 @@ function telaBancada(){
   }
   h += `<p><button class="emperrei" onclick="emperrei()">✎ Emperrei</button></p>`;
   if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. As escadas abrem com ${ALA.portaAbreCom}.</p>`;
+  h += `<button class="cartao mais-dia" onclick="irAba('mais')"><b>＋ Acrescentar ao dia</b><span class="discreto peq">outra carta, as ferramentas, a Estante</span></button>`;
   h += `<p class="contador">${S.total} ${S.total === 1 ? "peça" : "peças"} na Gaveta</p>`;
+  return h;
+}
+/* Acrescentar ao dia: o que não é do dia sai da Bancada e fica aqui */
+function telaMais(){
+  let h = `<button class="lnk" onclick="irAba('bancada')">← Bancada</button>
+    <div class="f-dia"><h2>Acrescentar ao dia</h2></div>
+    <p class="discreto">A Bancada já basta. Isto é para quando quiser mais.</p>
+    <div class="cartao link-mais" onclick="irAba('galpao')"><b>Outra carta</b><span class="discreto peq">Todas as cartas da ala, a Porta e as escadas</span></div>`;
+  h += `<div class="cartao link-mais" onclick="irAba('ferramentas')"><b>Ferramentas</b><span class="discreto peq">Fora das cartas, quando quiser</span></div>
+    <div class="cartao link-mais" onclick="irAba('estante')"><b>A Estante</b><span class="discreto peq">Os textos de quem fez antes</span></div>`;
   return h;
 }
 function lembreteTirar(id){ S.amanha = S.amanha.filter(l => l.id !== id); save(); render(); }
