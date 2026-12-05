@@ -698,6 +698,9 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03-enxuta", titulo:"Bancada mais limpa", itens:[
     "A Bancada continua mostrando só o que é do dia.",
     "No fim dela, “＋ Acrescentar ao dia” reúne o resto: outra carta, as ferramentas e a Estante."
@@ -1758,8 +1761,12 @@ async function apagarDesenho(){
 /* ================= INÍCIO ================= */
 fNotiIniciar({lista:NOTICIAS, chave:"galpao-noticias", app:"Galpão", artigo:"no", jaUsava:localStorage.getItem(KEY) != null || localStorage.getItem(KEY_DESENHO) != null});
 render();
+/* ?abrir=peca (vindo do Largo): abre a ficha da peça de hoje. Id desconhecido: abre normalmente. */
+function pedidoAbrir(){ try{ const u = new URL(location.href), a = u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); return a; }catch(e){ return null; } }
+const ABRIR_PEDIDO = pedidoAbrir();
 if(desenhoAntigo() && !S.passagem) setTimeout(passagem, 300);     // as boas-vindas vêm na próxima abertura
 else if(!S.boas) setTimeout(boasVindas, 300);
+else if(ABRIR_PEDIDO === "peca"){ const sg = sugestao(); if(sg && sg.id) fichaCarta(sg.id); }
 if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(F) acender(); else render(); });
 </script>
